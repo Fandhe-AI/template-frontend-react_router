@@ -35,10 +35,15 @@ ruleset「Code Quality Copilot review for default branch」の required status c
   シェルでの判定に `printf | grep -q` を使わない（SIGPIPE + pipefail で誤判定する。here-string を使う）
 - `concurrency`: PR は `group: ${{ github.workflow }}-${{ github.head_ref }}` + `cancel-in-progress: true`、main への push は cancel しない
 - `schedule` は `update-external.yml` の日次 1 回のみ。頻度を増やさない
+- `main-red-notify.yml`: `workflow_run`（`CI` の `completed`・`main`）。main への push の `ci.yml` が success 以外で終わったら
+  Issue を起票し、success に戻ったら close する（Fandhe-AI/actions の `main-red-issue`）。`workflow_run` は別 workflow からしか
+  受けられないため `ci.yml` へのジョブ追加にできない例外。`concurrency` は付けない（通知を取りこぼす）。permissions はトップ `{}`・
+  job に `actions: read` / `contents: read` / `issues: write`。監視する `ci.yml` の workflow ID を `if` と `workflow-id` に固定で
+  書いているため、`ci.yml` の改名・作り直しで ID が変わったら両方を書き換える
 
 ## ジョブ・ワークフロー追加のチェックリスト
 
-- 新規ワークフローを増やさず、既存の `check-pr.yml` / `ci.yml` へのジョブ追加を優先する
+- 新規ワークフローを増やさず、既存の `check-pr.yml` / `ci.yml` へのジョブ追加を優先する（例外: `main-red-notify.yml`。上の「発火条件の方針」参照）
 - 必須にするジョブは ruleset の required checks へ追加が必要（ユーザー判断事項として報告する）
 - 不要な `needs` を作らない（独立ジョブは並列に走らせる）。`Build` も独立
 - セットアップは `.github/actions/setup-pnpm` / `install-deps` を使い、`fetch-depth` は必要時のみ（`commitlint` のみ 0）

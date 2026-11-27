@@ -1,0 +1,35 @@
+name: main-red-notify
+
+# ジョブ追加・変更時は .claude/rules/github-actions.md に従うこと。
+# main への push の CI（ci.yml）が success 以外で終わったら Issue で知らせ、success に戻ったら close する。
+# 実装本体は Fandhe-AI/actions の main-red-issue。workflow_run は既定ブランチの版の workflow だけを起動する。
+# 監視する workflow の ID（295663099 = ci.yml）は if と workflow-id の両方に固定値で書く。
+# ci.yml の改名・作り直しで ID が変わったら両方を書き換える。
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+# concurrency は付けない（待機枠の置き換えで新しい run の完了通知が取り消され、取りこぼす）
+
+jobs:
+  notify:
+    if: >-
+      github.event.workflow_run.workflow_id == 295663099 &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: Fandhe-AI/actions/main-red-issue@latest
+        with:
+          workflow-id: '295663099'
+          workflow-name: CI
