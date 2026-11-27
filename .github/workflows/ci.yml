@@ -17,9 +17,12 @@ on:
 permissions:
   contents: read
 
+# 検証だけの workflow のため、main への push は新しい push で古い run を止める（deploy 等は持たない）。
+# 置き換えられて cancel された run は main-red-notify.yml が通知しない（最新の run で判定する）。
+# 例外: cancel の完了時に新しい run がまだ一覧に出ていないと「検証されないまま」で起票し、次の success で close する。
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.event_name == 'push' && github.ref || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
 
 jobs:
   # --------------------------------------------------
