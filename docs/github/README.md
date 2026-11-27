@@ -36,6 +36,7 @@ PR → main ブランチ
 | --------------------------------------------- | -------------------------- |
 | `.github/workflows/check-pr.yml`              | non-main PR チェック       |
 | `.github/workflows/check-pr-into-main.yml`    | main PR チェック           |
+| `.github/workflows/main-red-notify.yml`       | main の CI（`ci.yml`）が success 以外なら Issue で通知 |
 | `.github/actions/setup-pnpm/action.yml`       | pnpm / Node.js セットアップ |
 | `.github/actions/install-deps/action.yml`     | 依存インストール           |
 | `.github/actions/build-app/action.yml`        | ビルド・アーティファクト   |
