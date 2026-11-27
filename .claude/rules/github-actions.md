@@ -36,7 +36,8 @@ ruleset「Code Quality Copilot review for default branch」の required status c
 - `concurrency`: PR（`check-pr.yml`）は `group: ${{ github.workflow }}-${{ github.head_ref }}` + `cancel-in-progress: true`。
   main への push（`ci.yml`）も検証だけなので、新しい push で古い run を止める（group は `ci-${{ github.workflow }}-` + イベント別の値、
   `cancel-in-progress` は PR と main への push のときだけ true）。`update-external.yml`（schedule / workflow_dispatch・PR を作る）は止めない。
-  置き換えられて cancel された run は `main-red-notify.yml` が通知しない（最新の push の run で判定する）
+  置き換えられて cancel された run は `main-red-notify.yml` が通知しない（最新の push の run で判定する）。
+  例外: cancel された run の完了時に新しい run がまだ一覧に出ていないと「検証されないまま終わった」で起票し、次の success で close する
 - `schedule` は `update-external.yml` の日次 1 回のみ。頻度を増やさない
 - `main-red-notify.yml`: `workflow_run`（`CI` の `completed`・`main`）。main への push の `ci.yml` が success 以外で終わったら
   Issue を起票し、success に戻ったら close する（Fandhe-AI/actions の `main-red-issue`）。`workflow_run` は別 workflow からしか
