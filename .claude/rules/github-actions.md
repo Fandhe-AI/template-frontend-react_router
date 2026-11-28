@@ -28,7 +28,7 @@ ruleset「Code Quality Copilot review for default branch」の required status c
 ## 発火条件の方針
 
 - `check-pr.yml`: `pull_request`（`opened` / `synchronize` / `reopened` / `ready_for_review`）。draft ではスキップする
-- `ci.yml`: `push` は `main` のみ。ドキュメント・エージェントスキルのみの変更は `paths-ignore`（必須チェック対象外のため可）
+- `ci.yml`: `push` は `main` のみ。`paths` / `paths-ignore` は付けず、main への push は変更ファイルによらず全体を検査する（組織の CI 方針 Fandhe-AI/actions#227）。省くのは PR だけ（`check-pr.yml` の `changes` ジョブ）
 - 必須チェックを含む workflow には workflow 単位の `paths` を付けない（pending のまま永久にマージ不能になる）。
   `check-pr.yml` の `changes` ジョブでコード変更の有無を判定し、重いジョブは `needs: changes` + `if` で skipped にする（skipped は必須チェックで成功扱い）。
   `if` は `!cancelled()` を付け、`needs.changes.result != 'success' || needs.changes.outputs.code != 'false'` で判定する（判定ジョブ失敗時に必須ジョブが skipped で素通りしないよう fail-closed）。
