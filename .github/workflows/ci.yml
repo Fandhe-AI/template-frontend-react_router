@@ -1,18 +1,13 @@
 name: CI
 
 # ジョブ追加・変更時は .claude/rules/github-actions.md に従うこと。
-# push（main）は必須チェックの対象外のため、workflow 単位の paths-ignore でドキュメント・
-# エージェントスキルのみの変更をスキップしてよい（PR 側は check-pr.yml の changes ジョブで判定）。
+# main への push は変更ファイルによらず常に全体を検査する（組織の CI 方針 Fandhe-AI/actions#227）。
+# push に paths / paths-ignore を付けない。ドキュメント・エージェントスキルのみの変更を省くのは
+# PR だけ（check-pr.yml の changes ジョブで判定）。
 on:
   push:
     branches:
       - main
-    paths-ignore:
-      - 'docs/**'
-      - '.agents/**'
-      - '.claude/**'
-      - 'skills-lock.json'
-      - '**/*.md'
 
 permissions:
   contents: read
