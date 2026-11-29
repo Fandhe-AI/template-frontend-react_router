@@ -34,7 +34,7 @@
     lockfile は pnpm workspace の外で、CI のキャッシュキーもルートの `pnpm-lock.yaml` だけを使う
   - 省く対象の md は、現行の CI のジョブが読まない（Biome は md を検査せず、Storybook の stories は `*.stories.ts(x)`、
     TypeDoc は CI で実行しない）。テストやビルドが省く対象のパスを読むようにするときは、同じ PR で省く対象から外す
-- `Biome (reviewdog)`・`EditorConfig`・`Commitlint`・CodeQL（`Analyze (javascript-typescript)`）は PR でも省かない。
+- `Biome (reviewdog)`・`EditorConfig`・`Commitlint` は `changes` に依存せず、PR でも省かない。
   チェックサム検証・署名・権限の判定、シンボル検査、SHA 固定検査、シークレット・fork 経路に関する検査は弱めない
 - 省いたジョブの検査項目は別の検査へ置き換えていない。置き換える PR には、置き換え前の job 名と検査項目の一覧を示す
 
