@@ -18,10 +18,11 @@ paths:
 
 ruleset「Code Quality Copilot review for default branch」の required status checks（ジョブの `name` と一致させる）:
 
-`Analyze (javascript-typescript)`（CodeQL） / `Biome (reviewdog)` / `Biome lint & format` / `Build` / `Commitlint` /
+`Biome (reviewdog)` / `Biome lint & format` / `Build` / `Commitlint` /
 `E2E Test (Playwright)` / `EditorConfig` / `Knip (unused code)` / `Storybook build` /
 `Syncpack (dependency consistency)` / `Test` / `TypeScript type check`
 
+- `Analyze (javascript-typescript)` は GitHub Code Quality を 2026-11-28 に無効にしたため（報告されなくなり全 PR がマージ不能になる）、必須から外した
 - 集約ジョブは無い。ジョブ名を変える・追加する場合は ruleset 側の更新が必要（ユーザー判断事項）
 - branch protection は未設定（ruleset のみ）
 
