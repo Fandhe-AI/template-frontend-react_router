@@ -68,8 +68,15 @@ jobs:
               reason="pull request head ${api_head} differs from the event head ${HEAD_SHA}"
             elif ! [[ "$expected" =~ ^[1-9][0-9]*$ ]] || (( count != expected )); then
               reason="listed ${count} of ${expected} changed files (the files API stops at 3000)"
-            elif ! grep -qvx 'skip' <<< "$kinds"; then
-              code=false
+            else
+              # grep は skip 以外の行があれば 0、無ければ 1。異常終了（2 以上）は省略へ倒さない。
+              rc=0
+              grep -qvx 'skip' <<< "$kinds" || rc=$?
+              if [ "$rc" -eq 1 ]; then
+                code=false
+              elif [ "$rc" -ne 0 ]; then
+                reason="grep exited with ${rc}"
+              fi
             fi
           fi
           if [ -n "$reason" ]; then
