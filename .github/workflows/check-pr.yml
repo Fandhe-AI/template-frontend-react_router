@@ -4,7 +4,8 @@ name: PR チェック
 
 # 発火条件の方針:
 # - draft PR では実行しない（ready_for_review で実行される）。skipped は必須チェックでは成功扱い。
-# - ドキュメント・エージェントスキルのみの変更では重いジョブ（lint 以降）をスキップする。
+# - ドキュメント・エージェントスキルのみの変更では重いジョブ（lint 以降）をスキップする（PR のみ。
+#   main への push は ci.yml が全体を検査する。条件は AGENTS.md の CI の例外条項）。
 #   workflow 単位の paths は必須チェックが pending のまま残るため使わず、changes ジョブで判定する。
 on:
   pull_request:
@@ -37,17 +38,49 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           # .agents/ と .claude/ は biome の対象外かつ pnpm workspace 外のため、重いジョブは検査しない。
-          # ドキュメント・エージェントスキルのみなら code=false。API 失敗・空の場合は安全側（fail-closed）で true。
+          # ドキュメント・エージェントスキルのみなら code=false。判定できないときは安全側（fail-closed）で true:
+          # - API の取得失敗・一覧が空・PR の head が event と違う
+          # - 一覧の件数が PR の changed_files と一致しない（files API は最大 3000 件で打ち切られ、部分集合になる）
+          # 省く対象: docs/・.agents/・.claude/・skills-lock.json・*.md。ただし .github/ 配下は md も含めて常に検査する。
+          # rename は変更前のパス（previous_filename）も判定する（コードを docs/ や *.md へ移す PR を省かない）。
+          # jq はファイルごとに skip / code の 1 語だけを出す（パスに改行があっても件数がずれない）。
           # パイプ（printf | grep -q）は grep の早期終了で SIGPIPE → pipefail により誤判定するため here-string で渡す。
           code=true
-          if files="$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files" --jq '.[].filename')"; then
-            if [ -n "$files" ] && ! grep -qvE '^(docs/|\.agents/|\.claude/|skills-lock\.json$)|\.md$' <<< "$files"; then
-              code=false
-            fi
+          reason=""
+          if ! meta="$(gh api "repos/${REPO}/pulls/${PR_NUMBER}" --jq '"\(.head.sha) \(.changed_files)"')"; then
+            reason="pull request could not be fetched"
+          elif ! kinds="$(gh api --paginate "repos/${REPO}/pulls/${PR_NUMBER}/files?per_page=100" --jq '
+              .[] | [.filename, (.previous_filename // empty)]
+              | if all(.[]; test("\\A(docs/|\\.agents/|\\.claude/)|\\Askills-lock\\.json\\z|\\.md\\z")
+                            and (test("\\A\\.github/") | not))
+                then "skip" else "code" end')"; then
+            reason="changed files could not be listed"
           else
-            echo "::warning::changed files could not be listed; running all jobs"
+            read -r api_head expected <<< "$meta"
+            count=0
+            if [ -n "$kinds" ]; then
+              count=$(( $(wc -l <<< "$kinds") ))
+            fi
+            if [ "$api_head" != "$HEAD_SHA" ]; then
+              reason="pull request head ${api_head} differs from the event head ${HEAD_SHA}"
+            elif ! [[ "$expected" =~ ^[1-9][0-9]*$ ]] || (( count != expected )); then
+              reason="listed ${count} of ${expected} changed files (the files API stops at 3000)"
+            else
+              # grep は skip 以外の行があれば 0、無ければ 1。異常終了（2 以上）は省略へ倒さない。
+              rc=0
+              grep -qvx 'skip' <<< "$kinds" || rc=$?
+              if [ "$rc" -eq 1 ]; then
+                code=false
+              elif [ "$rc" -ne 0 ]; then
+                reason="grep exited with ${rc}"
+              fi
+            fi
+          fi
+          if [ -n "$reason" ]; then
+            echo "::warning::${reason}; running all jobs"
           fi
           echo "code=${code}" >> "$GITHUB_OUTPUT"
 
