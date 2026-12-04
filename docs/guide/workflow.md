@@ -205,7 +205,7 @@ Step 3 に戻って、次の Issue の実装を開始します。
 ### Figma デザインを実装する
 
 ```text
-/implement-design <Figma URL>
+/figma-design-to-code <Figma URL>
 ```
 
 ### デプロイする

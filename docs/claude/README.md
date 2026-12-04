@@ -39,15 +39,15 @@ skills-lock.json                 # スキルバージョンロック
 | [agents.md](agents.md) | 9 つのカスタムエージェントの役割・モデル・利用場面   |
 | [skills.md](skills.md) | ローカルスキル 5 つ + リファレンススキル 33 個の一覧 |
 | [mcp.md](mcp.md)       | MCP サーバー（Figma / Playwright / Chakra UI）の構成 |
-| [rules.md](rules.md)   | `.claude/` 操作ルール・Git hooks ルール        |
+| [rules.md](rules.md)   | `.claude/` 操作ルール・Git hooks ルール              |
 | [hooks.md](hooks.md)   | Hooks 設定（自動フォーマット・通知・セッション開始） |
 
 ## スキルソース
 
 スキルは 3 つのソースから提供される（`skills-lock.json` で管理）:
 
-| ソース                             | 種別                     | 主なスキル                                                            |
-| ---------------------------------- | ------------------------ | --------------------------------------------------------------------- |
-| `Fandhe-AI/agent-reference-skills` | ライブラリリファレンス   | chakra-ui, react-router, vitest, zod, supabase 等                     |
-| `figma/mcp-server-guide`           | デザイン連携             | code-connect-components, implement-design, create-design-system-rules |
-| `vercel-labs/agent-skills`         | デプロイ・パフォーマンス | deploy-to-vercel, vercel-react-best-practices, web-design-guidelines  |
+| ソース                             | 種別                     | 主なスキル                                                           |
+| ---------------------------------- | ------------------------ | -------------------------------------------------------------------- |
+| `Fandhe-AI/agent-reference-skills` | ライブラリリファレンス   | chakra-ui, react-router, vitest, zod, supabase 等                    |
+| `figma/mcp-server-guide`           | デザイン連携             | figma-code-connect, figma-design-to-code                             |
+| `vercel-labs/agent-skills`         | デプロイ・パフォーマンス | deploy-to-vercel, vercel-react-best-practices, web-design-guidelines |

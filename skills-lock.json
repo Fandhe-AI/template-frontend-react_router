@@ -13,11 +13,6 @@
       "skillPath": "skills/chakra-ui/SKILL.md",
       "computedHash": "4168f51922c238f2729bc4793a7b4ebb2939ccff1d8358320b0b451510f08056"
     },
-    "code-connect-components": {
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "computedHash": "8fc174fa15bfd54c7c897ac6a4ce260a933bece6920c0d51fa8e8925f861eb11"
-    },
     "commitlint": {
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
@@ -29,11 +24,6 @@
       "sourceType": "github",
       "skillPath": "skills/create-commit/SKILL.md",
       "computedHash": "77ba8d6f43816fabfdc7d73068688235c74a18dcc923efabfa2d8c9d553e02c9"
-    },
-    "create-design-system-rules": {
-      "source": "figma/mcp-server-guide",
-      "sourceType": "github",
-      "computedHash": "d6043b42474f54b855b0a0394032eb7443945adaa33893eac6d3968f94822d31"
     },
     "create-issue": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -56,7 +46,8 @@
     "deploy-to-vercel": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
-      "computedHash": "d2b5bcc7c09fdb649129ffc7dd7b647ec1b155736974b974292675afd588cb39"
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "computedHash": "9b883827e904cd6c93a98457f1ea5aaae1dfdb30ae704bddf5e9e70c9d10de36"
     },
     "editorconfig": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -70,10 +61,17 @@
       "skillPath": "skills/feature-sliced-design/SKILL.md",
       "computedHash": "ac7a3f5fceeb622a719f5438bd7355f669bb35071ccf33c2b4ba2b0b312e1c1e"
     },
-    "implement-design": {
+    "figma-code-connect": {
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
-      "computedHash": "2e87927b93592fbc1cf48a58d6359d2894ad5e7611f7e824233bf4f6bb84db61"
+      "skillPath": "skills/figma-code-connect/SKILL.md",
+      "computedHash": "230d2c784ea48fc63415aa6769cd398a7f0a8cd9b25e6da0d128e8b1fb5a2b90"
+    },
+    "figma-design-to-code": {
+      "source": "figma/mcp-server-guide",
+      "sourceType": "github",
+      "skillPath": "skills/figma-design-to-code/SKILL.md",
+      "computedHash": "1de0782b4c469d60101f045f79d3844be791fd998ff1ab474e800369db11e7ec"
     },
     "implement-issue": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -168,17 +166,20 @@
     "vercel-cli-with-tokens": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
-      "computedHash": "1e1ef4ae4ad838d0ad5f93a659bf065475705cd552bd3c9a2a4faade6098b030"
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
+      "computedHash": "eb16b20dcbe6ce51e0372083d624e0847af1b09487ec99249227d5a8eddebfc0"
     },
     "vercel-composition-patterns": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
-      "computedHash": "f98931159fa9c7fed043bcd18a891a46dcf89ababa38df13a4c5b7b30dc0ce07"
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "computedHash": "575757e3e25761c8c562d6e395d29f0b76c98b1273c0bd72d88e6ab1bc9c7d42"
     },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
-      "computedHash": "c858d2d9023e73edb4e5504868cb0e36313e58fd56af12ef888b43c5634a3c17"
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
     },
     "vitest": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -189,7 +190,8 @@
     "web-design-guidelines": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
-      "computedHash": "a6a44d5498f7e8f68289902f3dedfc6f38ae0cee1e96527c80724cf27f727c2a"
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "c0a42a031832ef356aa550855ab608eb36f919d0e6460bbca6958f516b022424"
     },
     "zod": {
       "source": "Fandhe-AI/agent-reference-skills",
