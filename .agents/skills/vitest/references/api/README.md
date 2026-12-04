@@ -1,7 +1,8 @@
-# API リファレンス
+# API
 
 | Name | Description | Path |
-| --- | --- | --- |
-| Test API | describe, it/test, hooks, modifiers, each, for | [./test-api.md](./test-api.md) |
-| Expect | マッチャー全一覧（等値, 型, 数値, コレクション, スナップショット, モック, 非同期） | [./expect.md](./expect.md) |
-| Vi | vi ユーティリティ（モック, モジュールモック, スパイ, タイマー, スタブ） | [./vi.md](./vi.md) |
+|------|-------------|------|
+| Expect Matchers | `expect(value)` creates an assertion wrapper and chains matchers onto it. | [expect.md](./expect.md) |
+| Hooks | Lifecycle hooks for setup and teardown, including the wrapping hooks `aroundEach` / `aroundAll` and the test-execution hooks `onTestFinished` / `onTestFailed`. | [hooks.md](./hooks.md) |
+| Test API | Defines test suites, individual tests, and their modifiers (`describe`, `test`, `it`). | [test-api.md](./test-api.md) |
+| Vi Utilities | The `vi` object provides operations for mocks, spies, timers, and stubs. | [vi.md](./vi.md) |

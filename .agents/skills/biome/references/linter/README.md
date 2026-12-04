@@ -1,18 +1,17 @@
-# Linter
+# linter
 
-Biome リンターのリファレンス。ルール一覧・ドメイン・プラグイン・ESLint/Stylelint 対応表。
-
-| ファイル | 説明 | パス |
-|---------|------|------|
-| introduction | リンター概要・推奨ルール・セーフ/アンセーフ修正・Scanner | [./introduction.md](./introduction.md) |
-| domains | ドメイン（React, Next.js, Vue, Solid, Qwik, Test, Playwright, Project, Types, Turborepo, Drizzle） | [./domains.md](./domains.md) |
-| plugins | GritQL プラグイン作成・設定・register_diagnostic | [./plugins.md](./plugins.md) |
-| javascript-rules | JS/TS 全ルール（a11y, complexity, correctness, performance, security, style, suspicious, nursery） | [./javascript-rules.md](./javascript-rules.md) |
-| javascript-sources | JS/TS ルールの ESLint/typescript-eslint/plugin 対応表 | [./javascript-sources.md](./javascript-sources.md) |
-| css-rules | CSS ルール一覧 | [./css-rules.md](./css-rules.md) |
-| css-sources | CSS ルールの Stylelint 対応表 | [./css-sources.md](./css-sources.md) |
-| json-rules | JSON ルール一覧 | [./json-rules.md](./json-rules.md) |
-| json-sources | JSON ルールの ESLint 対応表 | [./json-sources.md](./json-sources.md) |
-| graphql-rules | GraphQL ルール一覧 | [./graphql-rules.md](./graphql-rules.md) |
-| graphql-sources | GraphQL ルールの対応表 | [./graphql-sources.md](./graphql-sources.md) |
-| html-rules | HTML ルール一覧 + sources | [./html-rules.md](./html-rules.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| CSS ルール | カテゴリ別ルール一覧 | [css-rules.md](./css-rules.md) |
+| CSS ルールのソース | Biome の CSS ルールと Stylelint / @eslint/css 等の外部ルールとの対応表。 | [css-sources.md](./css-sources.md) |
+| ドメイン | 特定のフレームワーク・環境に対応したルール群を一括管理する機能。依存関係から自動検出。 | [domains.md](./domains.md) |
+| GraphQL ルール | GraphQL 向け Biome ルールをカテゴリ別（correctness / nursery / style / suspicious）に一覧。 | [graphql-rules.md](./graphql-rules.md) |
+| GraphQL ルールのソース | GraphQL-ESLint・graphql-schema-linter 等の外部ルールとの対応表。 | [graphql-sources.md](./graphql-sources.md) |
+| HTML ルール | HTML 向け Biome ルール一覧。a11y など 6 グループにルールがある。 | [html-rules.md](./html-rules.md) |
+| HTML ルールのソース | Biome HTML rules (including Vue / Svelte / Astro templates) mapped to the rules of other tools. | [html-sources.md](./html-sources.md) |
+| Linter | 複数言語対応の静的解析リンター。`use*` / `no*` の命名規約と code fix。 | [introduction.md](./introduction.md) |
+| JavaScript/TypeScript ルール | Biome は JS/TS 向けに 469 ルールを 8 グループで提供（Biome 2.5.15 時点）。 | [javascript-rules.md](./javascript-rules.md) |
+| JavaScript/TypeScript ルールのソース | Biome ルールと外部ルールの対応関係（Biome 2.5.15 の公式 Rules sources ページ）。 | [javascript-sources.md](./javascript-sources.md) |
+| JSON ルール | JSON 向け Biome ルールをカテゴリ別（nursery / suspicious）に一覧。 | [json-rules.md](./json-rules.md) |
+| JSON ルールのソース | @eslint/json・@e18e/eslint-plugin 等の外部ルールとの対応表。 | [json-sources.md](./json-sources.md) |
+| プラグイン | GritQL プラグインの作成。コードパターンにマッチするカスタム診断と修正を定義する。 | [plugins.md](./plugins.md) |

@@ -1,13 +1,12 @@
-# TypeDoc — Options
-
-TypeDoc の全設定オプション。typedoc.json / typedoc.config.{js,mjs,cjs} / tsconfig.json で設定可能。
+# Options
 
 | Name | Description | Path |
 |------|-------------|------|
-| `Configuration` | 設定ファイル形式・読み込み順序（options, tsconfig, compilerOptions, plugin） | [./configuration.md](./configuration.md) |
-| `Input` | 入力設定（entryPoints, entryPointStrategy, exclude 系, packageOptions 等） | [./input.md](./input.md) |
-| `Output` | 出力設定（outputs, out, html, json, theme, router, customCss 等） | [./output.md](./output.md) |
-| `Comments` | コメント処理設定（commentStyle, blockTags, inlineTags, jsDocCompatibility 等） | [./comments.md](./comments.md) |
-| `Organization` | ドキュメント構成設定（sort, categoryOrder, groupOrder 等） | [./organization.md](./organization.md) |
-| `Validation` | バリデーション設定（validation, requiredToBeDocumented 等） | [./validation.md](./validation.md) |
-| `Other` | その他の設定（watch, help, version, logLevel 等） | [./other.md](./other.md) |
+| Options: Comments | TypeDoc options controlling how doc comments are parsed and rendered. | [comments.md](./comments.md) |
+| Options: Configuration | TypeDoc options controlling how TypeDoc is itself configured and extended. | [configuration.md](./configuration.md) |
+| Options: Input | TypeDoc options controlling entry point discovery and source input. | [input.md](./input.md) |
+| Options: Organization | TypeDoc options controlling how reflections are grouped, categorized, and sorted. | [organization.md](./organization.md) |
+| Options: Other | TypeDoc options for watch mode, CLI info, and diagnostics. | [other.md](./other.md) |
+| Options: Output | TypeDoc options controlling generated output targets, theming, and rendering. | [output.md](./output.md) |
+| Options: Package Options | Where each option must be set (root, package, or both) in `entryPointStrategy: "packages"` mode. | [package-options.md](./package-options.md) |
+| Options: Validation | TypeDoc options controlling documentation validation and required-documentation checks. | [validation.md](./validation.md) |

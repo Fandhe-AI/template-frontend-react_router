@@ -1,13 +1,15 @@
 # Crafting Your Repository
 
-| 名前 | 説明 | パス |
-| --- | --- | --- |
-| Structuring | リポジトリ構造（ワークスペース定義、exports、名前空間、制約） | [./structuring.md](./structuring.md) |
-| Dependencies | 依存関係管理（インストール構文、一括インストール、バージョン統一） | [./dependencies.md](./dependencies.md) |
-| Internal Packages | 内部パッケージ作成手順（package.json、tsconfig、キャッシュ設定） | [./internal-packages.md](./internal-packages.md) |
-| Tasks | タスク設定（dependsOn 3パターン、inputs、outputs、persistent、with） | [./tasks.md](./tasks.md) |
-| Running Tasks | タスク実行（package.json スクリプト、フィルタリング、複数タスク同時実行） | [./running-tasks.md](./running-tasks.md) |
-| Caching | キャッシュ（ハッシュ計算、inputs/outputs、デバッグ、Git Worktree） | [./caching.md](./caching.md) |
-| Environment Variables | 環境変数（4種類、Strict/Loose、フレームワーク推論、.env） | [./environment-variables.md](./environment-variables.md) |
-| Developing | アプリケーション開発（dev タスク、Watch Mode、TUI キーバインド） | [./developing.md](./developing.md) |
-| CI | CI 構築（--affected、環境変数設定、ベストプラクティス） | [./ci.md](./ci.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| Caching | Two kinds of hashes are computed for each task; a cache hit only occurs when both match. | [caching.md](./caching.md) |
+| Building CI | Configure Turborepo for CI with affected package filtering and remote caching. | [ci.md](./ci.md) |
+| Dependency Management | Declare and manage internal package dependencies across workspace packages. | [dependencies.md](./dependencies.md) |
+| Application Development | Set up development tasks with persistent processes and watch mode. | [developing.md](./developing.md) |
+| Using Environment Variables | Configure environment variables with four scoping levels and automatic framework inference. | [environment-variables.md](./environment-variables.md) |
+| Creating Internal Packages | Design each package around a single responsibility. | [internal-packages.md](./internal-packages.md) |
+| Running Tasks | Run tasks across packages with filtering, dependencies, and shorthand syntax. | [running-tasks.md](./running-tasks.md) |
+| Structuring a Repository | Organize a monorepo with apps and packages directories and workspace configuration. | [structuring.md](./structuring.md) |
+| Configuring Tasks | Configure task dependencies, outputs, and inputs for efficient caching. | [tasks.md](./tasks.md) |
+| Understanding Your Repository | Inspect monorepo structure and dependencies with devtools, CLI, and GraphQL queries. | [understanding-your-repository.md](./understanding-your-repository.md) |
+| Upgrading | Upgrade Turborepo with automated codemods and adapt to breaking changes. | [upgrading.md](./upgrading.md) |

@@ -1,16 +1,9 @@
-# Expect マッチャー
+# Expect Matchers
 
-`expect(value)` でアサーションラッパーを作成し、マッチャーをチェーンする。
-`.not` でマッチャーを否定できる。
+## Signature / Usage
 
-## 等値マッチャー
-
-| Matcher | Description |
-|---------|-------------|
-| `toBe(value)` | `Object.is` による厳密等値。プリミティブ・参照比較向き |
-| `toEqual(value)` | 再帰的な構造等値。`undefined` プロパティは無視 |
-| `toStrictEqual(value)` | `toEqual` + `undefined` プロパティ・配列の疎密・オブジェクト型も検査 |
-| `toMatchObject(subset)` | オブジェクトが指定サブセットのプロパティを持つか検査 |
+`expect(value)` creates an assertion wrapper and chains matchers onto it.
+`.not` negates any matcher.
 
 ```ts
 expect(1 + 1).toBe(2)
@@ -18,19 +11,29 @@ expect({ a: 1, b: 2 }).toEqual({ a: 1, b: 2 })
 expect({ a: 1, b: 2 }).toMatchObject({ a: 1 })
 ```
 
-## 型・値マッチャー
+## Equality Matchers
 
 | Matcher | Description |
 |---------|-------------|
-| `toBeTruthy()` | truthy な値 |
-| `toBeFalsy()` | falsy な値 |
+| `toBe(value)` | Strict equality via `Object.is`. For primitives / reference comparisons |
+| `toEqual(value)` | Recursive structural equality. Ignores `undefined` properties |
+| `toStrictEqual(value)` | `toEqual` + also checks `undefined` properties, array sparseness, and object type |
+| `toMatchObject(subset)` | Checks the object has the given subset of properties |
+
+## Type and Value Matchers
+
+| Matcher | Description |
+|---------|-------------|
+| `toBeTruthy()` | Truthy value |
+| `toBeFalsy()` | Falsy value |
 | `toBeNull()` | `null` |
 | `toBeUndefined()` | `undefined` |
-| `toBeDefined()` | `undefined` でない |
+| `toBeDefined()` | Not `undefined` |
 | `toBeNaN()` | `NaN` |
-| `toBeInstanceOf(Class)` | 指定クラスのインスタンス |
+| `toBeTypeOf(type)` | `typeof value === type` (`'string' \| 'number' \| 'boolean' \| 'object' \| 'function' \| 'undefined' \| 'symbol' \| 'bigint'`) |
+| `toBeInstanceOf(Class)` | Instance of the given class |
 
-## 数値マッチャー
+## Number Matchers
 
 | Matcher | Description |
 |---------|-------------|
@@ -38,16 +41,16 @@ expect({ a: 1, b: 2 }).toMatchObject({ a: 1 })
 | `toBeGreaterThanOrEqual(n)` | `value >= n` |
 | `toBeLessThan(n)` | `value < n` |
 | `toBeLessThanOrEqual(n)` | `value <= n` |
-| `toBeCloseTo(n, precision?)` | 浮動小数点の近似比較（デフォルト精度 2 桁） |
+| `toBeCloseTo(n, precision?)` | Approximate floating-point comparison (default precision: 2 digits) |
 
-## コレクションマッチャー
+## Collection Matchers
 
 | Matcher | Description |
 |---------|-------------|
-| `toContain(item)` | 配列にアイテムを含む / 文字列に部分文字列を含む |
-| `toContainEqual(item)` | 配列に構造的に等しいアイテムを含む（`toEqual` ロジック） |
+| `toContain(item)` | Array contains item / string contains substring |
+| `toContainEqual(item)` | Array contains a structurally equal item (`toEqual` logic) |
 | `toHaveLength(n)` | `.length === n` |
-| `toHaveProperty(keyPath, value?)` | プロパティの存在確認（ドット記法・配列パス対応） |
+| `toHaveProperty(keyPath, value?)` | Checks a property exists (supports dot notation and array paths) |
 
 ```ts
 expect([1, 2, 3]).toContain(2)
@@ -55,23 +58,23 @@ expect([{ id: 1 }, { id: 2 }]).toContainEqual({ id: 1 })
 expect({ user: { name: 'Alice' } }).toHaveProperty('user.name', 'Alice')
 ```
 
-## 文字列マッチャー
+## String Matchers
 
 | Matcher | Description |
 |---------|-------------|
-| `toMatch(pattern)` | 正規表現または部分文字列にマッチ |
+| `toMatch(pattern)` | Matches a regex or substring |
 
 ```ts
 expect('hello world').toMatch(/world/)
 expect('hello world').toMatch('world')
 ```
 
-## エラーマッチャー
+## Error Matchers
 
 | Matcher | Description |
 |---------|-------------|
-| `toThrow(error?)` | 関数が例外をスローする（メッセージ/クラスで検証可能） |
-| `toThrowError(error?)` | `toThrow` のエイリアス |
+| `toThrow(error?)` | Function throws an exception (can verify by message/class) |
+| `toThrowError(error?)` | Alias for `toThrow` |
 
 ```ts
 expect(() => JSON.parse('{')).toThrow(SyntaxError)
@@ -79,13 +82,13 @@ expect(() => fn()).toThrow('expected message')
 expect(() => fn()).toThrow(/pattern/)
 ```
 
-## スナップショットマッチャー
+## Snapshot Matchers
 
 | Matcher | Description |
 |---------|-------------|
-| `toMatchSnapshot(hint?)` | 保存済みスナップショットと比較。初回は作成 |
-| `toMatchInlineSnapshot(snapshot?)` | テストファイル内にインラインでスナップショット保存 |
-| `toMatchFileSnapshot(filepath)` | 指定ファイルとスナップショット比較（async） |
+| `toMatchSnapshot(hint?)` | Compares against the saved snapshot. Creates one on first run |
+| `toMatchInlineSnapshot(snapshot?)` | Stores the snapshot inline in the test file |
+| `toMatchFileSnapshot(filepath)` | Compares against a snapshot in the given file (async) |
 | `toThrowErrorMatchingSnapshot(hint?)` | `toThrow` + `toMatchSnapshot` |
 | `toThrowErrorMatchingInlineSnapshot(snapshot?)` | `toThrow` + `toMatchInlineSnapshot` |
 
@@ -99,21 +102,21 @@ expect({ a: 1 }).toMatchInlineSnapshot(`
 `)
 ```
 
-## モック/スパイマッチャー
+## Mock and Spy Matchers
 
 | Matcher | Description |
 |---------|-------------|
-| `toHaveBeenCalled()` | 1回以上呼ばれた |
-| `toHaveBeenCalledTimes(n)` | ちょうど n 回呼ばれた |
-| `toHaveBeenCalledWith(...args)` | 指定引数で呼ばれた（任意の呼び出し） |
-| `toHaveBeenCalledExactlyOnceWith(...args)` | 1回だけ指定引数で呼ばれた |
-| `toHaveBeenLastCalledWith(...args)` | 最後の呼び出しが指定引数 |
-| `toHaveBeenNthCalledWith(n, ...args)` | n 番目の呼び出しが指定引数（1始まり） |
-| `toHaveReturned()` | 1回以上正常にリターンした |
-| `toHaveReturnedTimes(n)` | ちょうど n 回リターンした |
-| `toHaveReturnedWith(value)` | 指定値をリターンした |
-| `toHaveLastReturnedWith(value)` | 最後のリターン値が一致 |
-| `toHaveNthReturnedWith(n, value)` | n 番目のリターン値が一致 |
+| `toHaveBeenCalled()` | Called one or more times |
+| `toHaveBeenCalledTimes(n)` | Called exactly n times |
+| `toHaveBeenCalledWith(...args)` | Called with the given arguments (any call) |
+| `toHaveBeenCalledExactlyOnceWith(...args)` | Called exactly once with the given arguments |
+| `toHaveBeenLastCalledWith(...args)` | Last call was made with the given arguments |
+| `toHaveBeenNthCalledWith(n, ...args)` | The nth call (1-indexed) was made with the given arguments |
+| `toHaveReturned()` | Returned successfully one or more times |
+| `toHaveReturnedTimes(n)` | Returned exactly n times |
+| `toHaveReturnedWith(value)` | Returned the given value |
+| `toHaveLastReturnedWith(value)` | Last return value matches |
+| `toHaveNthReturnedWith(n, value)` | The nth return value matches |
 
 ```ts
 const fn = vi.fn(() => 42)
@@ -122,25 +125,25 @@ expect(fn).toHaveBeenCalledWith('hello')
 expect(fn).toHaveReturnedWith(42)
 ```
 
-## 非同期マッチャー
+## Async Matchers
 
 | Modifier | Description |
 |----------|-------------|
-| `resolves` | Promise の解決値をアンラップ（`await` 必須） |
-| `rejects` | Promise の拒否理由をアンラップ（`await` 必須） |
+| `resolves` | Unwraps a Promise's resolved value (requires `await`) |
+| `rejects` | Unwraps a Promise's rejection reason (requires `await`) |
 
 ```ts
 await expect(Promise.resolve(42)).resolves.toBe(42)
 await expect(Promise.reject(new Error('fail'))).rejects.toThrow('fail')
 ```
 
-## アサーション制御
+## Assertion Control
 
 | Method | Description |
 |--------|-------------|
-| `expect.assertions(n)` | テスト内でちょうど n 個のアサーションが実行されることを検証 |
-| `expect.hasAssertions()` | 少なくとも 1 つのアサーションが実行されることを検証 |
-| `expect.unreachable(msg?)` | 到達すべきでないコードパス（到達時に失敗） |
+| `expect.assertions(n)` | Verifies exactly n assertions run in the test |
+| `expect.hasAssertions()` | Verifies at least one assertion runs |
+| `expect.unreachable(msg?)` | Marks a code path that should not be reached (fails if reached) |
 
 ```ts
 test('async callback is called', async () => {
@@ -150,34 +153,43 @@ test('async callback is called', async () => {
 })
 ```
 
-## ソフトアサーション
+## Soft Assertions
 
 ```ts
-expect.soft(a).toBe(1)  // 失敗してもテスト続行
-expect.soft(b).toBe(2)  // 全失敗をまとめて報告
+expect.soft(a).toBe(1)  // test continues even if this fails
+expect.soft(b).toBe(2)  // all failures are reported together
 ```
 
-## poll（リトライアサーション）
+## poll (retrying assertions)
 
 ```ts
 await expect.poll(() => fetchStatus()).toBe('ready')
-// デフォルト: interval 50ms, timeout 1000ms
+// defaults: interval 50ms, timeout 1000ms
 await expect.poll(() => count, { interval: 100, timeout: 5000 }).toBeGreaterThan(10)
 ```
 
-## 非対称マッチャー
+The `message` option describes what the poll waits for. If the poll fails, Vitest adds the message to the start of the error; the message also names the step in the trace timeline (`experimental.traceTimeline`).
 
-`toEqual` / `toMatchObject` 内で使用可能。
+```ts
+await expect.poll(() => queue.count(), { message: 'queue drained' }).toBe(0)
+// AssertionError: queue drained: expected 3 to be 0 // Object.is equality
+```
+
+If `vi.useFakeTimers` is used, `expect.poll` automatically calls `vi.advanceTimersByTime(interval)` after every failed attempt. (Source: https://vitest.dev/api/expect, Vitest v5.1.0)
+
+## Asymmetric Matchers
+
+Usable inside `toEqual` / `toMatchObject`.
 
 | Matcher | Description |
 |---------|-------------|
-| `expect.anything()` | `null` / `undefined` 以外の任意の値 |
-| `expect.any(Class)` | 指定クラスのインスタンス |
-| `expect.arrayContaining(items)` | 指定アイテムを全て含む配列 |
-| `expect.objectContaining(obj)` | 指定プロパティを含むオブジェクト |
-| `expect.stringContaining(str)` | 部分文字列を含む文字列 |
-| `expect.stringMatching(pattern)` | 正規表現にマッチする文字列 |
-| `expect.closeTo(n, precision?)` | 浮動小数点の近似マッチ |
+| `expect.anything()` | Any value other than `null` / `undefined` |
+| `expect.any(Class)` | Instance of the given class |
+| `expect.arrayContaining(items)` | Array containing all the given items |
+| `expect.objectContaining(obj)` | Object containing the given properties |
+| `expect.stringContaining(str)` | String containing the given substring |
+| `expect.stringMatching(pattern)` | String matching the given regex |
+| `expect.closeTo(n, precision?)` | Approximate floating-point match |
 
 ```ts
 expect({ id: 1, name: 'Alice', createdAt: new Date() }).toEqual({
@@ -189,8 +201,85 @@ expect({ id: 1, name: 'Alice', createdAt: new Date() }).toEqual({
 expect([1, 2, 3, 4]).toEqual(expect.arrayContaining([1, 3]))
 ```
 
-## 関連
+## Additional Matchers (docs at tag v5.1.0)
+
+Value matchers:
+
+| Matcher | Type | Description |
+|---------|------|-------------|
+| `toBeNullable()` | `() => Awaitable<void>` | Asserts if something is nullable (`null` or `undefined`) |
+| `toBeOneOf(sample)` | `(sample: Array<any> \| Set<any>) => any` | Asserts the value matches any of the values in the array or set (compared with `toEqual` deep equality). Providing a `Set` is experimental. Also usable as asymmetric matcher: `expect.toBeOneOf([expect.any(String), undefined])` |
+| `toSatisfy(predicate)` | `(predicate: (value: any) => boolean) => Awaitable<void>` | Asserts a value satisfies a certain predicate |
+
+Spy ordering and promise matchers (a spy function must be passed to `expect`; an unresolved promise counts as not resolved):
+
+| Matcher | Type | Description |
+|---------|------|-------------|
+| `toHaveBeenCalledBefore(mock, failIfNoFirstInvocation?)` | `(mock: MockInstance, failIfNoFirstInvocation?: boolean) => Awaitable<void>` | A `Mock` was called before another `Mock` |
+| `toHaveBeenCalledAfter(mock, failIfNoFirstInvocation?)` | same | A `Mock` was called after another `Mock` |
+| `toHaveResolved()` | `() => Awaitable<void>` | Function successfully resolved a value at least once (did not reject) |
+| `toHaveResolvedTimes(n)` | `(amount: number) => Awaitable<void>` | Resolved an exact amount of times |
+| `toHaveResolvedWith(value)` | `(returnValue: any) => Awaitable<void>` | Resolved a certain value at least once (`toEqual` equality) |
+| `toHaveLastResolvedWith(value)` | `(returnValue: any) => Awaitable<void>` | Resolved a certain value on the last invocation |
+| `toHaveNthResolvedWith(n, value)` | `(time: number, returnValue: any) => Awaitable<void>` | Resolved a certain value on a specific invocation (count starts at 1) |
+| `toHaveBeenExhausted()` (5.0.0) | `() => void` | Every behavior registered on a `vi.when` chain has been consumed. Requires a `When` chain returned by `vi.when`; a chain with no registered behaviors is never exhausted |
+
+Chai-style spy assertions (4.1.0; sinon-chai conventions, `expect(spy).to.have.been.called`). Property assertions are accessed without parentheses:
+
+| Assertion | Type | Equivalent to |
+|-----------|------|---------------|
+| `called` | property | `toHaveBeenCalled()` |
+| `callCount(n)` | `(count: number) => void` | `toHaveBeenCalledTimes(n)` |
+| `calledWith(...args)` | `(...args: any[]) => void` | `toHaveBeenCalledWith(...args)` |
+| `calledOnce` | property | `toHaveBeenCalledOnce()` |
+| `calledOnceWith(...args)` | `(...args: any[]) => void` | `toHaveBeenCalledExactlyOnceWith(...args)` |
+| `calledTwice` / `calledThrice` | property | `toHaveBeenCalledTimes(2)` / `(3)` |
+| `lastCalledWith(...args)` | `(...args: any[]) => void` | `toHaveBeenLastCalledWith(...args)` |
+| `nthCalledWith(n, ...args)` | `(n: number, ...args: any[]) => void` | `toHaveBeenNthCalledWith(n, ...args)` |
+| `returned(value)` / `returnedWith(value)` | `(value: any) => void` | `toHaveReturnedWith(value)` |
+| `returnedTimes(n)` | `(count: number) => void` | `toHaveReturnedTimes(n)` |
+| `lastReturnedWith(value)` | `(value: any) => void` | `toHaveLastReturnedWith(value)` |
+| `nthReturnedWith(n, value)` | `(n: number, value: any) => void` | `toHaveNthReturnedWith(n, value)` |
+| `calledBefore(mock, failIfNoFirstInvocation?)` / `calledAfter(...)` | `(mock: MockInstance, failIfNoFirstInvocation?: boolean) => void` | `toHaveBeenCalledBefore` / `toHaveBeenCalledAfter` |
+
+Static `expect` helpers:
+
+| Method | Type | Description |
+|--------|------|-------------|
+| `expect.fail(message?)` | `(message?: string) => never` | Explicitly forces a test failure with an optional custom message |
+| `expect.schemaMatching(schema)` | `(expected: StandardSchemaV1) => any` | Asymmetric matcher: true if the value matches the schema (Standard Schema v1, e.g. Zod / Valibot / ArkType). `expect.not` negates it |
+| `expect.extend(matchers)` | `(matchers: MatchersObject) => void` | Adds custom matchers (also usable as asymmetric matchers); Jest-compatible. Call in `setupFiles` to apply to every test. TypeScript: augment `Matchers<R, T>` |
+| `expect.addEqualityTesters(testers)` | `(tester: Array<Tester>) => void` | Defines custom testers used by matchers to test if two objects are equal; Jest-compatible |
+
+```ts
+expect.extend({
+  toBeFoo(received) {
+    const { isNot } = this
+    return {
+      message: () => `expected ${received} is${isNot ? ' not' : ''} foo`,
+      pass: received === 'foo',
+    }
+  },
+})
+
+expect('foo').toBeFoo()
+expect({ foo: 'foo' }).toEqual({ foo: expect.toBeFoo() })
+```
+
+`toMatchAriaSnapshot()` / `toMatchAriaInlineSnapshot(snapshot?)` (experimental, 4.1.4) capture the accessibility tree of a DOM element; they belong to browser mode — see the browser-mode category of this skill.
+
+## Notes
+
+Vitest 5 changes (source: Migrating to Vitest 5.0, vitest.dev/guide/migration; docs at tag `v5.1.0`):
+
+- `expect.poll`: if the callback or assertion does not settle within `timeout`, the poll now fails (rejects). The callback receives an `AbortSignal` that is aborted when the timeout elapses, and `timeout` applies to the whole polling operation including a pending callback and async matcher. Raise `timeout` for polls that need more time. `.resolves` / `.rejects` and `toThrow` are not supported with `expect.poll`.
+- Unawaited `resolves`, `rejects`, and `toMatchFileSnapshot` assertions now fail the test instead of logging a warning.
+- `toThrow("")`: the empty string is now a plain substring and matches any error message. To assert an empty message use `/^$/`.
+- `toHaveTextContent` (browser mode) now requires an exact match and no longer accepts a RegExp; partial / regex matching moved to the new `toMatchTextContent`.
+- Assertion types take two parameters: `Assertion<R, T>` (return type, received type), e.g. `Assertion<string>` becomes `Assertion<void, string>`, and async assertions use `Promise<void>`. Custom matcher declarations should augment `Matchers<R, T>`; Vitest no longer reads the global `jest.Matchers` interface.
+
+## Related
 
 - [Test API](./test-api.md)
-- [Vi ユーティリティ](./vi.md)
-- [モックパターン](../patterns/mocking.md)
+- [Vi Utilities](./vi.md)
+- [Mocking patterns](../patterns/mocking.md)

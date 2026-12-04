@@ -81,8 +81,21 @@ toaster.promise(myPromise, {
 
 - `createToaster()` accepts `placement` (`"top"`, `"bottom-end"`, etc.) and `pauseOnPageIdle`
 - Imperative API: `toaster.create()`, `toaster.success()`, `toaster.error()`, `toaster.loading()`, `toaster.promise()`, `toaster.update()`, `toaster.dismiss()`, `toaster.pause()`, `toaster.resume()`
+- 3.37.0: `createToaster` takes a content type parameter, so `title` and `description` can be something other than `ReactNode` (it still defaults to `ReactNode`):
+
+  ```tsx
+  interface Content {
+    id: string
+    text: string
+  }
+
+  const toaster = createToaster<Content>({ placement: "top-end" })
+  toaster.create({ title: { id: "save", text: "Saved" } })
+  ```
 - `toaster.isVisible(id)` checks if a specific toast is currently shown
 - Render `<Toaster>` once at the app root inside a `<Portal>`
+- 3.38.0 (Ark UI 5.39.3 / 5.40.0): the toaster no longer ignores `dir` and `getRootNode`, and focus moves to the next toast when a focused toast is dismissed.
+- Source: https://github.com/chakra-ui/chakra-ui/blob/f0387b6e832a41663eb7186a375db7879337724e/packages/react/CHANGELOG.md (3.38.0 entry, tag @chakra-ui/react@3.38.0, retrieved 2026-11-14)
 
 ## Related
 

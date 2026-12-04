@@ -2,7 +2,7 @@
 
 TypeDoc is a documentation generator for TypeScript projects. It converts comments in TypeScript source code into rendered HTML documentation or a JSON model.
 
-## 詳細説明
+## Signature / Usage
 
 ### Requirements
 
@@ -45,7 +45,78 @@ Common entry point example:
 typedoc --entryPoints src/index.ts --out docs
 ```
 
-### Key CLI Options
+```typescript
+// Basic usage
+// typedoc --entryPoints src/index.ts --out docs
+
+// Multiple entry points
+// typedoc --entryPoints src/index.ts --entryPoints src/secondary.ts --out docs
+
+// With specific theme and readme
+// typedoc --entryPoints src/index.ts --out docs --theme default --readme README.md
+
+// Output JSON instead of HTML
+// typedoc --entryPoints src/index.ts --json docs/api.json
+
+// Watch mode for development
+// typedoc --entryPoints src/index.ts --out docs --watch
+
+// Skip type checking for faster builds
+// typedoc --entryPoints src/index.ts --out docs --skipErrorChecking
+
+// Show resolved configuration
+// typedoc --showConfig
+```
+
+### Configuration via typedoc.json
+
+```json
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/index.ts"],
+  "out": "docs",
+  "name": "My Project",
+  "readme": "README.md",
+  "theme": "default",
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "plugin": ["typedoc-plugin-markdown"],
+  "sort": ["alphabetical"],
+  "categorizeByGroup": true,
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": true
+  }
+}
+```
+
+### Configuration via tsconfig.json
+
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext"
+  },
+  "typedocOptions": {
+    "entryPoints": ["src/index.ts"],
+    "out": "docs"
+  }
+}
+```
+
+### Configuration via package.json
+
+```json
+{
+  "typedocOptions": {
+    "entryPoints": ["src/index.ts"],
+    "out": "docs"
+  }
+}
+```
+
+## Options / Props
 
 TypeDoc has 100+ CLI options. The most commonly used ones:
 
@@ -61,7 +132,7 @@ TypeDoc has 100+ CLI options. The most commonly used ones:
 | `--watch` | Watch files for changes and rebuild |
 | `--emit` | What to emit: `docs`, `both`, or `none` |
 | `--name` | Project name in the header |
-| `--plugin` | npm plugins to load (omit to load all installed) |
+| `--plugin` | npm plugins or local files to load (none loaded by default) |
 | `--options` | Path to a JSON option file (defaults to `typedoc.json`) |
 | `--showConfig` | Print resolved configuration and exit |
 | `--help` | Print help message |
@@ -193,96 +264,20 @@ TypeDoc has 100+ CLI options. The most commonly used ones:
 | `--preserveWatchOutput` | Do not clear screen between watch rebuilds |
 | `--alwaysCreateEntryPointModule` | Always create a Module for entry points |
 
-### Syntax Highlighting
-
-TypeDoc supports 200+ languages for code highlighting (via Shiki), including: javascript, typescript, python, java, c++, rust, go, and many more.
-
-Over 60 highlighting themes are available, including: `github-dark`, `dracula`, `nord`, `rose-pine`, `tokyo-night`, `synthwave-84`.
-
-## コード例
-
-```typescript
-// Basic usage
-// typedoc --entryPoints src/index.ts --out docs
-
-// Multiple entry points
-// typedoc --entryPoints src/index.ts --entryPoints src/secondary.ts --out docs
-
-// With specific theme and readme
-// typedoc --entryPoints src/index.ts --out docs --theme default --readme README.md
-
-// Output JSON instead of HTML
-// typedoc --entryPoints src/index.ts --json docs/api.json
-
-// Watch mode for development
-// typedoc --entryPoints src/index.ts --out docs --watch
-
-// Skip type checking for faster builds
-// typedoc --entryPoints src/index.ts --out docs --skipErrorChecking
-
-// Show resolved configuration
-// typedoc --showConfig
-```
-
-### Configuration via typedoc.json
-
-```json
-{
-  "$schema": "https://typedoc.org/schema.json",
-  "entryPoints": ["src/index.ts"],
-  "out": "docs",
-  "name": "My Project",
-  "readme": "README.md",
-  "theme": "default",
-  "excludePrivate": true,
-  "excludeExternals": true,
-  "plugin": ["typedoc-plugin-markdown"],
-  "sort": ["alphabetical"],
-  "categorizeByGroup": true,
-  "navigation": {
-    "includeCategories": true,
-    "includeGroups": true
-  }
-}
-```
-
-### Configuration via tsconfig.json
-
-```json
-{
-  "compilerOptions": {
-    "target": "ES2020",
-    "module": "ESNext"
-  },
-  "typedocOptions": {
-    "entryPoints": ["src/index.ts"],
-    "out": "docs"
-  }
-}
-```
-
-### Configuration via package.json
-
-```json
-{
-  "typedocOptions": {
-    "entryPoints": ["src/index.ts"],
-    "out": "docs"
-  }
-}
-```
-
-## 注意点
+## Notes
 
 - Global installation may cause plugin/theme resolution issues; prefer local installation.
+- TypeScript 6.0 support was added in v0.28.18 (#3084); v0.28.20 declares `peerDependencies.typescript` as `5.0.x || ... || 5.8.x || 5.9.x || 6.0.x`, so 0.28 supports versions beyond the 5.0--5.8 range in the table.
 - TypeDoc reads configuration from `typedoc.json`, `tsconfig.json`, and `package.json` in that order.
 - The `--options` flag specifies a custom JSON config file path (defaults to `typedoc.json` in the current directory).
-- The `--tsconfig` flag specifies a custom `tsconfig.json` path (defaults to `tsconfig.json` in the current directory).
+- The `--tsconfig` flag specifies a custom `tsconfig.json` path (defaults to searching the current and parent directories for `tsconfig.json`, like `tsc`).
 - Using `--excludeNotDocumented` can significantly reduce output for large projects.
 - The `--skipErrorChecking` option can speed up generation but may produce incomplete docs if there are type errors.
 - Indentation-based code blocks in comments will NOT prevent tags from being parsed. Use fenced code blocks (triple backticks) instead.
+- TypeDoc supports 200+ languages for code highlighting (via Shiki), including: javascript, typescript, python, java, c++, rust, go, and many more.
+- Over 60 highlighting themes are available, including: `github-dark`, `dracula`, `nord`, `rose-pine`, `tokyo-night`, `synthwave-84`.
 
-## 関連
+## Related
 
 - [Node Module API](./node-module-api.md)
 - [Browser Bundle](./browser-bundle.md)

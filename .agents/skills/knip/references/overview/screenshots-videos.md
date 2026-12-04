@@ -2,26 +2,43 @@
 
 Source: https://knip.dev/overview/screenshots-videos
 
-## Watch & Auto-Fix
+The upstream page shows Knip in action with a video and screenshots. This page keeps the commands they demonstrate; the media files themselves are not reproduced.
 
-`--watch` と `--fix` オプションを VS Code 内で使用するデモ。任意のターミナル環境で動作する。
+## Signature / Usage
 
-関連: `--watch` CLI パラメータ、Auto-fix 機能ガイド
+### Watch and auto-fix
 
-## Trace
+The demo uses the `--watch` and `--fix` options inside Visual Studio Code. It works in any terminal:
 
-### Export Tracing
+```sh
+knip --watch --fix
+```
 
-特定のエクスポート（例: `mapIterator`）の使用箇所をトレースする機能。
+### Trace
 
-### File Tracing
+The screenshots trace the `mapIterator` export in the TypeScript codebase, and inspect complicated import and re-export chains at a glance:
 
-複雑な import/re-export チェーンを一目で把握できる。
+```sh
+knip --trace-export mapIterator
+knip --trace-file src/utils.ts
+```
 
-関連: トラブルシューティングガイドの Trace セクション
+### Performance
 
-## Performance
+The screenshot shows `--performance` output for the Knip codebase:
 
-`--performance` 出力のスクリーンショット。Knip 自体のコードベースでのパフォーマンス計測結果を表示。
+```sh
+knip --performance
+```
 
-関連: `--performance` CLI 引数
+## Notes
+
+- Adapted (not in the official docs): the code blocks are illustrative command lines assembled from the flags named on the upstream page (`--watch`, `--fix`, trace, `--performance`); the upstream page contains only media, no code blocks
+- The `mapIterator` example is taken from the upstream page text; `src/utils.ts` is a placeholder path
+- Source: https://knip.dev/overview/screenshots-videos (knip@6.45.1 docs, retrieved 2026-11-14)
+
+## Related
+
+- [CLI Arguments](../reference/cli.md)
+- [Auto-fix](../features/auto-fix.md)
+- [Troubleshooting](../guides/troubleshooting.md)

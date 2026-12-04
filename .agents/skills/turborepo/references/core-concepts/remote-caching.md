@@ -1,40 +1,36 @@
 # Remote Caching
 
-## 概要
+## Usage
 
-タスクのキャッシュアーティファクトをマシンや CI システム間で共有する機能。入力が同一の場合、重複作業を防止する。
+Shares task cache artifacts across machines and CI systems. When inputs are identical, duplicate work is prevented.
 
-## 解決する問題
-
-標準の Turborepo キャッシュはローカルに存在するため、開発者・チームメンバー・CI システムがそれぞれ別々に同じタスクを再実行してしまう。
-
-## 実装オプション
-
-| オプション | 説明 |
-|---|---|
-| Vercel Remote Cache（マネージド） | 全プランで無料。Vercel 上でアプリをホストしていなくても利用可能 |
-| セルフホスト | Turborepo の API 仕様を満たす任意の HTTP サーバーで独自実装 |
-
-## セットアップ手順
+The standard Turborepo cache lives on the local machine only, so developers, teammates, and CI systems each end up re-running the same tasks independently. Remote Caching solves this by sharing cache artifacts through a central location.
 
 ```bash
-# Step 1: 認証
+# Step 1: authenticate
 turbo login
 
-# SSO の場合
+# For SSO
 npx turbo login --sso-team=team-name
 
-# Step 2: リンク
+# Step 2: link the repository
 turbo link
 
-# Step 3: 動作確認
+# Step 3: verify it works
 rm -rf ./.turbo/cache
 turbo run build
 ```
 
-## アーティファクト署名検証
+## Options / Props
 
-HMAC-SHA256 署名による検証をサポート。
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| Vercel Remote Cache (managed) | implementation | — | Free on all plans; usable even without hosting the app on Vercel |
+| Self-hosted | implementation | — | Custom implementation on any HTTP server that satisfies the Turborepo API spec |
+
+## Notes
+
+- Artifact signature verification supports HMAC-SHA256:
 
 ```json
 {
@@ -44,4 +40,18 @@ HMAC-SHA256 署名による検証をサポート。
 }
 ```
 
-環境変数 `TURBO_REMOTE_CACHE_SIGNATURE_KEY` に秘密鍵を設定する。
+- Set the secret key via the `TURBO_REMOTE_CACHE_SIGNATURE_KEY` environment variable. Turborepo verifies signatures on download; artifacts that fail verification are ignored and treated as a cache miss.
+- Remote Caching is optional. Turborepo treats logs as artifacts, so be careful what tasks print, and make sure environment variables are accounted for in hashing before enabling it.
+- Vercel Remote Cache is free on all plans even if apps are not hosted on Vercel; when building and hosting on Vercel it is set up automatically. If the cache uses single sign-on, run `npx turbo login --sso-team=team-name` to get a token with the correct privileges.
+- Self-hosting: any HTTP server meeting the Remote Caching API specification (OpenAPI spec; all versions of `turbo` are compatible with the `v8` endpoints). Log in with `turbo login --manual` to provide API URL, team, and token.
+  ```bash
+  turbo login --manual
+  ```
+- Community implementations: `brunojppb/turbo-cache-server`, `ducktors/turborepo-remote-cache`, `Tapico/tapico-turborepo-remote-cache`.
+- Vercel's open-source Vercel Remote Cache SDK (`vercel/remote-cache`) integrates the managed cache with Vercel deployments.
+- Without global `turbo` installed, run login through the package manager (`pnpm dlx` / `yarn dlx` / `npx` / `bunx` / `nubx` / `aubx turbo login`).
+
+## Related
+
+- [Package and Task Graph](./package-and-task-graph.md)
+- [Remote Cache API overview](../remote-cache-api/overview.md)

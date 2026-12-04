@@ -48,6 +48,6 @@ skills-lock.json                 # スキルバージョンロック
 
 | ソース                             | 種別                     | 主なスキル                                                            |
 | ---------------------------------- | ------------------------ | --------------------------------------------------------------------- |
-| `Fandhe-AI/agent-reference-skills` | ライブラリリファレンス   | chakra-ui, react-router-v7, vitest, zod, supabase 等                  |
+| `Fandhe-AI/agent-reference-skills` | ライブラリリファレンス   | chakra-ui, react-router, vitest, zod, supabase 等                     |
 | `figma/mcp-server-guide`           | デザイン連携             | code-connect-components, implement-design, create-design-system-rules |
 | `vercel-labs/agent-skills`         | デプロイ・パフォーマンス | deploy-to-vercel, vercel-react-best-practices, web-design-guidelines  |

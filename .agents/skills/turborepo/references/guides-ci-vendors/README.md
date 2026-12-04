@@ -1,10 +1,10 @@
-# Guides — CI Vendors
+# guides-ci-vendors
 
-| 名前 | 説明 | パス |
+| Name | Description | Path |
 | --- | --- | --- |
-| GitHub Actions | GitHub Actions 設定（ワークフロー YAML、actions/cache、Remote Cache） | [./github-actions.md](./github-actions.md) |
-| Vercel | Vercel 統合（ゼロコンフィグ、自動 Remote Cache） | [./vercel.md](./vercel.md) |
-| GitLab CI | GitLab CI 設定（.gitlab-ci.yml、pnpm-store キャッシュ） | [./gitlab-ci.md](./gitlab-ci.md) |
-| CircleCI | CircleCI 設定（TURBO_UI=false 必須、TTY 問題） | [./circleci.md](./circleci.md) |
-| Buildkite | Buildkite 設定（pipeline.yml、secrets プラグイン） | [./buildkite.md](./buildkite.md) |
-| Travis CI | Travis CI 設定（.travis.yml、pnpm キャッシュ設定） | [./travis-ci.md](./travis-ci.md) |
+| Buildkite | Configure Turborepo CI/CD with .buildkite/pipeline.yml and remote cache via secrets plugin. | [buildkite.md](./buildkite.md) |
+| CircleCI | CircleCI configuration with TURBO_UI disabled for TTY and remote cache environment variables. | [circleci.md](./circleci.md) |
+| GitHub Actions | GitHub Actions workflow with TURBO_TOKEN and TURBO_TEAM for remote cache and actions/cache support. | [github-actions.md](./github-actions.md) |
+| GitLab CI | GitLab CI configuration with TURBO_TOKEN and TURBO_TEAM integration under Settings → CI/CD → Variables. | [gitlab-ci.md](./gitlab-ci.md) |
+| Travis CI | Travis CI configuration with pnpm cache setup and remote cache environment variables. | [travis-ci.md](./travis-ci.md) |
+| Vercel | Zero-config Turborepo deployment with automatic remote cache configuration and monorepo detection. | [vercel.md](./vercel.md) |
