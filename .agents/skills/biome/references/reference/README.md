@@ -1,14 +1,14 @@
 # Reference
 
-Biome の技術リファレンス。CLI・設定・診断・エディタ統合。
-
-| ファイル | 説明 | パス |
-|---------|------|------|
-| cli | 全 CLI コマンド（check, lint, format, ci, init, migrate, search, explain, clean, rage）+ グローバルオプション | [./cli.md](./cli.md) |
-| configuration | biome.json 全オプション（$schema, extends, root, files, vcs, formatter, linter, javascript, css, json, overrides, assist） | [./configuration.md](./configuration.md) |
-| diagnostics | 診断レベル（fatal, error, warning, info）・タグ・カテゴリ・アドバイス | [./diagnostics.md](./diagnostics.md) |
-| environment-variables | 環境変数（BIOME_LOG_PREFIX_NAME, BIOME_LOG_PATH, BIOME_CONFIG_PATH, BIOME_BINARY） | [./environment-variables.md](./environment-variables.md) |
-| reporters | レポーター形式（summary, json, github, junit, gitlab, checkstyle, rdjson, sarif） | [./reporters.md](./reporters.md) |
-| vscode | VS Code 拡張設定（biome.enabled, biome.lsp.bin, configurationPath, codeActionsOnSave） | [./vscode.md](./vscode.md) |
-| zed | Zed エディタ設定 | [./zed.md](./zed.md) |
-| gritql | GritQL 構文リファレンス（パターン、変数、条件、ノードマッチ、対応言語） | [./gritql.md](./gritql.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| CLI | 対象 Biome 2.5.15。コマンド一覧: version / upgrade / rage / start… | [cli.md](./cli.md) |
+| Configuration | biome.json / biome.jsonc の全オプション（Biome 2.5.15 のスキーマに準拠）。 | [configuration.md](./configuration.md) |
+| Daemon requests | Biome daemon JSON-RPC 2.0 requests, for clients such as editor extensions. | [daemon.md](./daemon.md) |
+| Diagnostics | 重大度は報告方法と CLI の挙動を決める（Error は非 0 終了）。 | [diagnostics.md](./diagnostics.md) |
+| 環境変数 | Biome の環境変数一覧（BIOME_LOG_PREFIX_NAME など）。 | [environment-variables.md](./environment-variables.md) |
+| GritQL | 構造的検索を行うクエリ言語 GritQL。空白・クォートの差を無視してマッチする。 | [gritql.md](./gritql.md) |
+| Language server | Biome's Language Server Protocol (LSP) support: methods, extension settings, and editor integration. | [language-server.md](./language-server.md) |
+| Reporters | `--reporter` 引数で診断とサマリーの出力形式を変更。既定は `default`。 | [reporters.md](./reporters.md) |
+| VS Code | Visual Studio Marketplace から公式 Biome VS Code 拡張機能をインストール。 | [vscode.md](./vscode.md) |
+| Zed | Zed >= v0.131.0 が必要。 | [zed.md](./zed.md) |

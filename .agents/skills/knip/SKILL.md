@@ -1,46 +1,132 @@
 ---
 name: knip
 description: >
-  Knip (未使用コード検出) リファレンス。
-  dead code, unused deps/exports, auto-fix, monorepo
+  Knip (TypeScript / JavaScript 未使用コード検出ツール) リファレンス。
+  未使用ファイル・export・依存関係・型・列挙メンバー・循環依存 (circular dependencies / cycles) 検出、
+  auto-fix、unused subpaths (`--include-subpath-exports`)、--output-file、monorepo (workspaces)、catalog (pnpm / Yarn / Bun catalogs)、
+  knip.json / knip.config.ts、プラグイン、ignore、reporter (SARIF)、
+  初回クリーンアップ (first cleanup)、段階導入 (adopt gradually)、how Knip works。
 user-invocable: false
 ---
 
 # Knip リファレンス
 
 Knip の公式ドキュメント全コアページを網羅したスキル。
+対象: Knip v6（6.45.1 時点の docs、2026-11-14 取得。npm latest 6.45.1）。6.41.0 → 6.45.1 の変更（`--output-file`・`--include-subpath-exports` / unused subpaths・プラグイン 207 件ほか）を反映済み。samples / scripts も同版へ追従。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-## ディレクトリ構造
+## ディレクトリ構成
 
-```
-.claude/skills/knip/
-├── SKILL.md                              ← このファイル（エントリーポイント）
-└── references/
-    ├── overview/README.md               ← 入門・概要（4ページ）
-    ├── explanations/README.md           ← 概念説明（4ページ）
-    ├── features/README.md               ← 機能詳細（9ページ）
-    ├── guides/README.md                 ← 実践ガイド（9ページ）
-    ├── reference/README.md              ← リファレンス（11ページ）
-    ├── typescript/README.md             ← TypeScript 固有（2ページ）
-    └── writing-a-plugin/README.md       ← プラグイン開発（3ページ）
+```text
+skills/knip/
+  SKILL.md
+  references/
+    overview/
+      README.md
+      configuration.md
+      features.md
+      first-cleanup.md
+      getting-started.md
+      screenshots-videos.md
+    explanations/
+      README.md
+      comparison-and-migration.md
+      entry-files.md
+      how-knip-works.md
+      plugins.md
+      why-use-knip.md
+    features/
+      README.md
+      auto-fix.md
+      catalogs.md
+      compilers.md
+      custom-elements.md
+      integrated-monorepos.md
+      monorepos-and-workspaces.md
+      production-mode.md
+      reporters.md
+      rules-and-filters.md
+      script-parser.md
+      source-mapping.md
+    guides/
+      README.md
+      adopt-gradually.md
+      configuring-project-files.md
+      contributing.md
+      handling-issues.md
+      issue-reproduction.md
+      namespace-imports.md
+      performance.md
+      troubleshooting.md
+      using-knip-in-ci.md
+      working-with-commonjs.md
+    reference/
+      README.md
+      cli.md
+      configuration.md
+      configuration-hints.md
+      dynamic-configuration.md
+      faq.md
+      integrations.md
+      issue-types.md
+      jsdoc-tsdoc-tags.md
+      known-issues.md
+      plugins.md
+      related-tooling.md
+    typescript/
+      README.md
+      unused-dependencies.md
+      unused-exports.md
+    writing-a-plugin/
+      README.md
+      argument-parsing.md
+      inputs.md
+      writing-a-plugin.md
+  samples/
+    README.md
+    auto-fix.md
+    basic-configuration.md
+    ci-integration.md
+    getting-started.md
+    ignore-patterns.md
+    jsdoc-tags.md
+    monorepo-workspaces.md
+    output-formats.md
+    production-mode.md
+    rules-and-filters.md
+  scripts/
+    README.md
+    ci.md
+    cli.md
+    debug.md
+    fix.md
+    install.md
+    lint.md
 ```
 
 ## 探索手順
 
-1. ユーザーのタスクに最も関連するカテゴリを特定する
-2. そのカテゴリの `README.md` を読む
-3. README.md 内の一覧から必要な個別ファイルを選んで読む
-4. 必要に応じて関連ページのリンクを辿る
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する:
 
-## カテゴリ → README.md マッピング
+1. 下記マッピング表でタスクに対応するカテゴリを探す
+2. そのカテゴリの `references/{category}/README.md` を参照して目的のページを特定する
+3. 該当ページの `.md` を Read して詳細を確認する
 
-| タスク例 | カテゴリ | README パス |
-|---------|---------|------------|
-| インストール、初期設定、基本的な使い方 | overview | [references/overview/README.md](./references/overview/README.md) |
-| エントリーファイル、プラグインの仕組み、導入理由 | explanations | [references/explanations/README.md](./references/explanations/README.md) |
-| production mode、monorepo、auto-fix、compilers、reporters | features | [references/features/README.md](./references/features/README.md) |
-| 設定調整、トラブルシューティング、CI 統合、パフォーマンス | guides | [references/guides/README.md](./references/guides/README.md) |
-| CLI フラグ、設定オプション、issue types、JSDoc タグ、FAQ | reference | [references/reference/README.md](./references/reference/README.md) |
-| 未使用 dependencies/exports の検出・解説 | typescript | [references/typescript/README.md](./references/typescript/README.md) |
-| カスタムプラグインの作成、inputs、引数パーサー | writing-a-plugin | [references/writing-a-plugin/README.md](./references/writing-a-plugin/README.md) |
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| インストール・初期設定・基本的な使い方・コーディングエージェント (MCP) 連携・スクリーンショット / 動画の要点を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
+| 機能一覧・ゼロ設定の仕組み・初回クリーンアップ後の対応を知りたい | overview | [references/overview/README.md](references/overview/README.md) |
+| エントリーファイル・プラグインの仕組み・内部動作を理解したい | explanations | [references/explanations/README.md](references/explanations/README.md) |
+| 導入理由・他ツールとの比較・移行手順を知りたい | explanations | [references/explanations/README.md](references/explanations/README.md) |
+| auto-fix・production mode・monorepo・catalogs・reporters (cycles / SARIF 出力を含む) を使いたい | features | [references/features/README.md](references/features/README.md) |
+| rules / filters・compilers・script parser を設定したい | features | [references/features/README.md](references/features/README.md) |
+| 段階導入 (adopt gradually)・プロジェクトファイル設定・トラブルシューティング・CI 統合 | guides | [references/guides/README.md](references/guides/README.md) |
+| パフォーマンス最適化・CommonJS 対応・namespace imports | guides | [references/guides/README.md](references/guides/README.md) |
+| CLI フラグ・設定オプション・issue types・JSDoc タグ | reference | [references/reference/README.md](references/reference/README.md) |
+| FAQ・プラグイン一覧・統合ツール・既知の問題を調べたい | reference | [references/reference/README.md](references/reference/README.md) |
+| 未使用 exports / dependencies の検出詳細を理解したい | typescript | [references/typescript/README.md](references/typescript/README.md) |
+| カスタムプラグインを作成したい | writing-a-plugin | [references/writing-a-plugin/README.md](references/writing-a-plugin/README.md) |
+| 典型的な使い方・実例を確認したい | samples | [samples/README.md](samples/README.md) |
+| インストール・CLI コマンド・CI 実行コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

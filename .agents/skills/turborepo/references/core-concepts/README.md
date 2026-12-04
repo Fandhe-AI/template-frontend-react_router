@@ -1,7 +1,8 @@
 # Core Concepts
 
-| 名前 | 説明 | パス |
-| --- | --- | --- |
-| Package and Task Graph | パッケージグラフ、タスクグラフ（DAG）、トランジットノード | [./package-and-task-graph.md](./package-and-task-graph.md) |
-| Package Types | Application vs Library、Internal Packages（JIT/Compiled/Publishable）、インストール構文 | [./package-types.md](./package-types.md) |
-| Remote Caching | Remote Caching の仕組み、Vercel/セルフホスト、セットアップ、署名検証 | [./remote-caching.md](./remote-caching.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| Internal Packages | Internal Packages are libraries whose source code lives inside your Workspace. | [internal-packages.md](./internal-packages.md) |
+| Package and Task Graph | Package Graph (package dependencies) and Task Graph (task DAG defined in `turbo.json`). | [package-and-task-graph.md](./package-and-task-graph.md) |
+| Package Types | Turborepo distinguishes two types of packages. | [package-types.md](./package-types.md) |
+| Remote Caching | Shares task cache artifacts across machines and CI… | [remote-caching.md](./remote-caching.md) |

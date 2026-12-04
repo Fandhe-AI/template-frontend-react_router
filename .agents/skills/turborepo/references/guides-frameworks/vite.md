@@ -1,12 +1,14 @@
 # Vite
 
-## クイックスタート
+## Usage
+
+### Quickstart
 
 ```bash
 pnpm dlx create-turbo@latest -e with-vite
 ```
 
-## 内部パッケージの参照
+### Referencing internal packages
 
 ```jsonc
 // pnpm / bun
@@ -16,7 +18,7 @@ pnpm dlx create-turbo@latest -e with-vite
 "@repo/ui": "*"
 ```
 
-## マイクロフロントエンド設定
+### Micro-frontend configuration
 
 ```ts
 export default defineConfig({
@@ -24,4 +26,24 @@ export default defineConfig({
 });
 ```
 
-`base` を設定しないと画像や CSS が正しくルーティングされない。
+### Module Federation
+
+Use the `with-vite-module-federation` template for runtime module sharing:
+
+```bash
+pnpm dlx create-turbo@latest -e with-vite-module-federation
+```
+
+This allows sharing React / Vue / Svelte components and dependencies across multiple Vite apps and packages at runtime.
+
+`turbo.json` configuration when using Module Federation:
+- `dev` task: `"cache": false`, `"persistent": true`, `"dependsOn": ["^build"]` (build shared packages first)
+
+## Notes
+
+- Not setting `base` causes images and CSS to be routed incorrectly.
+
+## Related
+
+- [Next.js](./nextjs.md)
+- [Rsbuild](./rsbuild.md)

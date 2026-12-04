@@ -1,8 +1,9 @@
 # Internals
 
-Biome の内部情報・言語サポート・開発哲学。
-
-| ファイル | 説明 | パス |
-|---------|------|------|
-| language-support | 言語サポート状況一覧（JS, TS, JSX, TSX, JSON, CSS, HTML, GraphQL, Vue, Svelte, Astro 等） | [./language-support.md](./language-support.md) |
-| philosophy | 開発哲学（エラーメッセージ、API 設計、包括性） | [./philosophy.md](./philosophy.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| Architecture | Walks the filesystem to collect project metadata. | [architecture.md](./architecture.md) |
+| Changelog | Biome's Version History. Maintained in the `biomejs/biome` repository, with… | [changelog.md](./changelog.md) |
+| 言語サポート | Language support matrix: parsing, formatting, linting, and plugins per language. | [language-support.md](./language-support.md) |
+| 開発哲学 | Biome project philosophy: project management and development principles. | [philosophy.md](./philosophy.md) |
+| Versioning | How Biome is versioned. Biome follows semantic versioning, with its own guide… | [versioning.md](./versioning.md) |

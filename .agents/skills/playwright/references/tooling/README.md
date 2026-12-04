@@ -1,11 +1,11 @@
-# Tooling
+# tooling
 
-Playwright のツールリファレンス。
-
-| ファイル | 説明 | パス |
-|---------|------|------|
-| cli | CLI コマンド（test, show-report, install, codegen, show-trace） | [./cli.md](./cli.md) |
-| codegen | コード生成（レコーディング, VS Code 統合） | [./codegen.md](./codegen.md) |
-| trace-viewer | トレースビューア（記録, 閲覧, アクション, タイムライン, DOM） | [./trace-viewer.md](./trace-viewer.md) |
-| ui-mode | UI モード（--ui, ウォッチモード, フィルタ, ロケーターツール） | [./ui-mode.md](./ui-mode.md) |
-| test-agents | テストエージェント（Planner, Generator, Healer） | [./test-agents.md](./test-agents.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| Playwright CLI | The Playwright CLI (`npx playwright`) provides… | [cli.md](./cli.md) |
+| Playwright Code Generation | Playwright's test generator (`codegen`) records… | [codegen.md](./codegen.md) |
+| Playwright MCP | The Playwright MCP server (`@playwright/mcp`)… | [mcp.md](./mcp.md) |
+| Playwright CLI (playwright-cli) | `playwright-cli` is a command-line interface for… | [playwright-cli.md](./playwright-cli.md) |
+| Playwright Test Agents | Playwright Test Agents are AI-powered agents that… | [test-agents.md](./test-agents.md) |
+| Playwright Trace Viewer | The Playwright Trace Viewer is a GUI tool for… | [trace-viewer.md](./trace-viewer.md) |
+| Playwright UI Mode | UI Mode provides an interactive graphical interface… | [ui-mode.md](./ui-mode.md) |

@@ -1,10 +1,10 @@
-# TypeDoc — Development
-
-TypeDoc の拡張開発（カスタムテーマ・プラグイン・i18n）のガイド。
+# Development
 
 | Name | Description | Path |
 |------|-------------|------|
-| `Overview` | TypeDoc アーキテクチャ概要・処理フロー | [./overview.md](./overview.md) |
-| `Custom Themes` | カスタムテーマ開発（defineTheme, DefaultTheme 拡張, hooks, JSX） | [./custom-themes.md](./custom-themes.md) |
-| `Plugin Development` | プラグイン開発（load 関数, イベントリスナー, オプション追加） | [./plugin-development.md](./plugin-development.md) |
-| `Internationalization` | i18n 対応（--lang, 翻訳追加, ロケール設定） | [./internationalization.md](./internationalization.md) |
+| Disabling Local Storage | Toggling the browser local storage used by generated HTML via `window.TypeDoc`. | [local-storage.md](./local-storage.md) |
+| Third Party Symbols | Linking to third party symbols with `externalSymbolLinkMappings` and `addUnknownSymbolResolver`. | [third-party-symbols.md](./third-party-symbols.md) |
+| TypeDoc Architecture Overview | High-level architecture and processing flow of TypeDoc. | [overview.md](./overview.md) |
+| TypeDoc Custom Themes | How to extend TypeDoc's theme system to produce custom HTML output. | [custom-themes.md](./custom-themes.md) |
+| TypeDoc Internationalization | Internationalization feature introduced in TypeDoc v0.26. Controls the language of console output and generated HTML/JSON. | [internationalization.md](./internationalization.md) |
+| TypeDoc Plugin Development | How to write TypeDoc plugins, the event system, and adding custom options. | [plugin-development.md](./plugin-development.md) |

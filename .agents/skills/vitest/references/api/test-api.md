@@ -2,7 +2,7 @@
 
 ## describe
 
-テストスイートを定義する。ネスト可能。
+Defines a test suite. Can be nested.
 
 ```ts
 describe(name: string, fn: () => void, timeout?: number): void
@@ -22,17 +22,17 @@ describe('math utils', () => {
 })
 ```
 
-### describe のモディファイア
+### describe modifiers
 
 | Modifier | Description |
 |----------|-------------|
-| `describe.only` | このスイートのみ実行 |
-| `describe.skip` | スキップ |
-| `describe.todo` | 未実装マーク |
-| `describe.concurrent` | 内部テストを並列実行 |
-| `describe.sequential` | concurrent コンテキスト内で順次実行を強制 |
-| `describe.shuffle` | ランダム順で実行 |
-| `describe.each(table)` | テーブル駆動でスイートを繰り返し |
+| `describe.only` | Run only this suite |
+| `describe.skip` | Skip |
+| `describe.todo` | Mark as not yet implemented |
+| `describe.concurrent` | Run inner tests concurrently |
+| `describe.sequential` | Force sequential execution inside a concurrent context (removed in v5; use `concurrent: false`, see Notes) |
+| `describe.shuffle` | Run in random order |
+| `describe.each(table)` | Repeat the suite in table-driven fashion |
 
 ```ts
 describe.each([
@@ -47,7 +47,7 @@ describe.each([
 
 ## test / it
 
-個別のテストケースを定義する。`it` は `test` のエイリアス。
+Defines an individual test case. `it` is an alias for `test`.
 
 ```ts
 test(name: string, fn?: () => void | Promise<void>, timeout?: number): void
@@ -64,33 +64,36 @@ test('async test', async () => {
 })
 ```
 
-### test のオプション
-
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `timeout` | `number` | `5000` | タイムアウト（ms） |
-| `retry` | `number` | `0` | 失敗時のリトライ回数 |
-| `repeats` | `number` | `0` | テストの繰り返し回数 |
-| `concurrent` | `boolean` | `false` | 並列実行 |
-| `sequential` | `boolean` | `true` | 順次実行 |
-| `tags` | `string[]` | `[]` | テストタグ |
-
-### test のモディファイア
+### test modifiers
 
 | Modifier | Description |
 |----------|-------------|
-| `test.only` | このテストのみ実行（CI では使用禁止エラー） |
-| `test.skip` | スキップ |
-| `test.todo` | 未実装マーク（body 不要） |
-| `test.fails` | テストが失敗することを期待 |
-| `test.concurrent` | 並列実行 |
-| `test.sequential` | concurrent スイート内で順次実行 |
-| `test.skipIf(condition)` | 条件が truthy ならスキップ |
-| `test.runIf(condition)` | 条件が truthy の場合のみ実行 |
+| `test.only` | Run only this test (errors if used in CI) |
+| `test.skip` | Skip |
+| `test.todo` | Mark as not yet implemented (no body required) |
+| `test.fails` | Expect the test to fail |
+| `test.concurrent` | Run concurrently |
+| `test.sequential` | Run sequentially inside a concurrent suite (removed in v5; use `concurrent: false`, see Notes) |
+| `test.skipIf(condition)` | Skip if the condition is truthy |
+| `test.runIf(condition)` | Run only if the condition is truthy |
 
-### test.each（テーブル駆動テスト）
+### test.override (v4.1.0+)
 
-配列またはテンプレートリテラルを受け取る。
+Overrides a fixture defined with `test.extend`, scoped to the suite.
+
+```ts
+const myTest = test.extend<{ port: number }>({
+  port: 3000,
+})
+
+myTest.override({ port: 8080 })('uses port 8080', ({ port }) => {
+  expect(port).toBe(8080)
+})
+```
+
+### test.each (table-driven tests)
+
+Accepts an array or a template literal.
 
 ```ts
 test.each([
@@ -102,11 +105,11 @@ test.each([
 })
 ```
 
-フォーマット指定子: `%s`（文字列）, `%d`（数値）, `%i`（整数）, `%f`（浮動小数点）, `%j`（JSON）, `%#`（インデックス）, `%$`（テスト番号）
+Format specifiers: `%s` (string), `%d` (number), `%i` (integer), `%f` (float), `%j` (JSON), `%#` (index), `%$` (test number)
 
 ### test.for
 
-`test.each` の代替。配列引数をスプレッドせず、TestContext にアクセス可能。
+An alternative to `test.each`. Does not spread array arguments and gives access to the TestContext.
 
 ```ts
 test.for([
@@ -117,9 +120,9 @@ test.for([
 })
 ```
 
-### test.extend（フィクスチャ）
+### test.extend (fixtures)
 
-テストコンテキストにカスタムフィクスチャを追加する。
+Adds custom fixtures to the test context.
 
 ```ts
 const myTest = test.extend<{ db: Database }>({
@@ -135,7 +138,7 @@ myTest('uses fixture', ({ db }) => {
 })
 ```
 
-## ライフサイクルフック
+## Lifecycle Hooks
 
 ```ts
 beforeAll(fn: () => void | Promise<void>, timeout?: number): void
@@ -165,13 +168,90 @@ describe('database tests', () => {
 })
 ```
 
-### フックの実行順序
+### Hook execution order
 
-- `beforeEach`: 外側 → 内側
-- `afterEach`: 内側 → 外側
-- トップレベル（`describe` 外）のフックはファイル内の全テストに適用
+- `beforeEach`: outer → inner
+- `afterEach`: inner → outer
+- Top-level hooks (outside `describe`) apply to all tests in the file
 
-## 関連
+## aroundEach / aroundAll (v4.1.0+)
 
-- [Expect マッチャー](./expect.md)
-- [Vi ユーティリティ](./vi.md)
+Hooks that wrap each test or the entire suite in the current suite. Call `runTest` / `runSuite` to actually run the wrapped test (including `beforeEach`/`afterEach` and fixtures). See [Hooks](./hooks.md) for the full reference.
+
+```ts
+aroundEach(
+  body: (runTest: () => Promise<void>, context: TestContext) => Promise<void>,
+  timeout?: number,
+): void
+
+aroundAll(
+  body: (runSuite: () => Promise<void>, context: ModuleContext) => Promise<void>,
+  timeout?: number,
+): void
+```
+
+```ts
+import { aroundEach, test } from 'vitest'
+
+aroundEach(async (runTest) => {
+  await db.transaction(runTest)
+})
+
+test('insert user', async () => {
+  await db.insert({ name: 'Alice' })
+  // transaction is automatically rolled back after the test
+})
+```
+
+Also available as `myTest.aroundEach` / `myTest.aroundAll`, a scoped version that inherits the types from `test.extend`.
+
+## context.skip() (dynamic skip)
+
+Skips the test conditionally during execution.
+
+```ts
+test('dynamic skip', ({ skip }) => {
+  if (someCondition) skip()
+  // nothing below this runs
+})
+```
+
+## context.annotate() (test annotations)
+
+Adds an annotation during test execution (v4.0+).
+
+```ts
+test('annotated', async ({ annotate }) => {
+  await annotate('notice message')
+  await annotate('error detail', 'error')
+})
+```
+
+Type: `'notice' | 'warning' | 'error'` (defaults to `'notice'`)
+
+## Options / Props
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `timeout` | `number` | `5000` | Timeout (ms) |
+| `retry` | `number \| { count?: number, delay?: number, condition?: RegExp \| ((error: TestError) => boolean) }` | `0` (configured by `retry` config) | Retry configuration. A number is the retry count; the object form (count / delay in ms / condition) is available since Vitest 4.1. A function `condition` can only be used in test files, not in `vitest.config.ts` (config is serialized for workers) |
+| `repeats` | `number` | `0` | Number of times to repeat the test |
+| `concurrent` | `boolean` | `false` | Run concurrently |
+| `sequential` | `boolean` | `true` | Run sequentially (removed in v5; see Notes) |
+| `tags` | `string[]` | `[]` | Custom user tags (4.1.0). If a tag is not defined in the config, the test fails before it starts unless `strictTags` is disabled |
+| `meta` | `TaskMeta` | — | Custom metadata available in reporters (4.1.0). Top-level properties inherited from suites or tags are merged; nested objects are not deep-merged |
+
+## Notes
+
+- Vitest 5 (removed): `test.sequential`, `describe.sequential`, and the `sequential` option were removed. Use `concurrent: false` instead, either as an option object or in the options argument of `test` / `describe`, e.g. `test('runs sequentially', { concurrent: false }, async () => { ... })`. The v4 rows above are kept for projects still on v4. Source: Migrating to Vitest 5.0 (vitest.dev/guide/migration), docs at tag `v5.1.0`.
+- Vitest 5: `test.each` / `test.for` titles and inspected values are formatted with `pretty-format` instead of `loupe`; string `$` placeholders are no longer quoted, and truncation length is set by `taskTitleValueFormatTruncate` (default `40`).
+- `test.describe` (4.1.0): scoped `describe`. `test.suite` (4.1.0): alias for `suite`. See the describe API.
+- `test.scoped` (3.1.0, alias `it.scoped`) is Deprecated in favor of `test.override` (above) and will be removed in a future major version.
+- Updated in Vitest 5 (`bench`): the benchmarking API has been rewritten. `bench` is no longer a top-level import from `vitest`, and `bench.skip` / `bench.only` / `bench.todo` were removed; `bench` is now a test-context fixture accessed from inside a `test()` (`test('x', async ({ bench }) => { ... })`). See the Benchmarking guide.
+- Vitest 5: `clearMocks` defaults to `true`, so `vi.clearAllMocks()` runs before each test automatically (see [Config](../guide/config.md)).
+
+## Related
+
+- [Expect Matchers](./expect.md)
+- [Vi Utilities](./vi.md)
+- [Hooks](./hooks.md)

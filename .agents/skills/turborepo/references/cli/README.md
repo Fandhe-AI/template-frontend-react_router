@@ -1,11 +1,12 @@
 # CLI
 
-| 名前 | 説明 | パス |
-| --- | --- | --- |
-| run | turbo run（全オプション、フィルタ構文、マイクロシンタックス演算子） | [./run.md](./run.md) |
-| watch | turbo watch（ファイル監視、persistent タスクとの関係、制限事項） | [./watch.md](./watch.md) |
-| gen | turbo gen（workspace、run、@turbo/gen 型定義） | [./gen.md](./gen.md) |
-| prune | turbo prune（Docker 向け、--docker フラグ、マルチステージビルド） | [./prune.md](./prune.md) |
-| query | turbo query（GraphQL、affected サブコマンド、--exit-code） | [./query.md](./query.md) |
-| boundaries | turbo boundaries（タグ、allow/deny ルール、推移的適用） | [./boundaries.md](./boundaries.md) |
-| Other Commands | ls、scan、info、devtools、login/link/unlink、create-turbo、eslint-config-turbo、@turbo/codemod | [./other-commands.md](./other-commands.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| turbo boundaries | Experimental feature that checks for dependency violations across workspaces. | [boundaries.md](./boundaries.md) |
+| turbo gen | Extend the repository with new apps and packages (`turbo generate`, `run` / `workspace`) and `@turbo/gen` generator types. | [gen.md](./gen.md) |
+| Options overview | Mapping of CLI flags, System Environment Variables, and `turbo.json` keys (precedence: flags > environment variables > `turbo.json`). | [options-overview.md](./options-overview.md) |
+| Other commands | `turbo ls` / `login` / `link` / `docs` / `telemetry` / `bin` and the `create-turbo`, `@turbo/codemod`, `turbo-ignore`, ESLint packages. | [other-commands.md](./other-commands.md) |
+| turbo prune | Generates a partial monorepo containing only a target package and its dependencies. Useful for optimizing Docker layer caching in deployments. | [prune.md](./prune.md) |
+| turbo query | Runs GraphQL queries against the monorepo to analyze package dependencies and task relationships. | [query.md](./query.md) |
+| turbo run | All flags and options for running tasks specified in `turbo.json`. | [run.md](./run.md) |
+| turbo watch | Re-runs tasks based on code changes. | [watch.md](./watch.md) |

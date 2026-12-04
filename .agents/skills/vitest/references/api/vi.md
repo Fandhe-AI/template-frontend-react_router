@@ -1,12 +1,12 @@
-# Vi ユーティリティ
+# Vi Utilities
 
-`vi` オブジェクトはモック、スパイ、タイマー、スタブの操作を提供する。
+The `vi` object provides operations for mocks, spies, timers, and stubs.
 
-## 関数モック
+## Mock Functions
 
 ### vi.fn()
 
-呼び出し追跡付きのモック関数を作成する。
+Creates a mock function with call tracking.
 
 ```ts
 vi.fn<T extends Procedure>(implementation?: T): MockInstance<T>
@@ -21,21 +21,23 @@ const greet = vi.fn((name: string) => `Hello, ${name}`)
 expect(greet('Alice')).toBe('Hello, Alice')
 ```
 
-#### モックインスタンスのメソッド
+#### Mock instance methods
 
 | Method | Description |
 |--------|-------------|
-| `mockReturnValue(val)` | 毎回 `val` を返す |
-| `mockReturnValueOnce(val)` | 次の呼び出しのみ `val` を返す |
-| `mockResolvedValue(val)` | `Promise.resolve(val)` を返す |
-| `mockResolvedValueOnce(val)` | 次の呼び出しのみ resolved promise を返す |
-| `mockRejectedValue(err)` | `Promise.reject(err)` を返す |
-| `mockRejectedValueOnce(err)` | 次の呼び出しのみ rejected promise を返す |
-| `mockImplementation(fn)` | 実装を差し替え |
-| `mockImplementationOnce(fn)` | 次の呼び出しのみ差し替え |
-| `mockClear()` | 呼び出し履歴をリセット（実装は保持） |
-| `mockReset()` | 履歴 + 実装をリセット（`undefined` を返す） |
-| `mockRestore()` | 元の実装を復元（`vi.spyOn` のみ有効） |
+| `mockReturnValue(val)` | Returns `val` on every call |
+| `mockReturnValueOnce(val)` | Returns `val` on the next call only |
+| `mockResolvedValue(val)` | Returns `Promise.resolve(val)` |
+| `mockResolvedValueOnce(val)` | Returns a resolved promise on the next call only |
+| `mockRejectedValue(err)` | Returns `Promise.reject(err)` |
+| `mockRejectedValueOnce(err)` | Returns a rejected promise on the next call only |
+| `mockThrow(value: unknown): Mock<T>` | Throws `value` whenever the mock is called (v4.1.0+) |
+| `mockThrowOnce(value: unknown): Mock<T>` | Throws `value` on the next call only; chained calls throw consecutively (v4.1.0+) |
+| `mockImplementation(fn)` | Replaces the implementation |
+| `mockImplementationOnce(fn)` | Replaces the implementation for the next call only |
+| `mockClear()` | Resets call history (keeps implementation) |
+| `mockReset()` | Resets history + implementation (returns `undefined`) |
+| `mockRestore()` | Restores the original implementation (only valid with `vi.spyOn`) |
 
 ```ts
 const fn = vi.fn()
@@ -46,39 +48,126 @@ fn() // 'first'
 fn() // 'default'
 ```
 
-#### 呼び出し情報
+#### Call information
 
 ```ts
 fn.mock.calls       // [[arg1, arg2], [arg1], ...]
 fn.mock.results      // [{ type: 'return', value: ... }, ...]
-fn.mock.instances    // new 呼び出し時のインスタンス
-fn.mock.lastCall     // 最後の呼び出しの引数
+fn.mock.instances    // instances created via `new`
+fn.mock.lastCall     // arguments of the last call
 ```
 
 ### vi.isMockFunction()
 
-値がモック関数かどうかを判定する型ガード。
+Type guard that checks whether a value is a mock function.
 
-## モジュールモック
+### vi.mockObject() (v3.2.0+)
+
+Recursively mocks all methods on an object. The object equivalent of `vi.mock()`.
+
+```ts
+function mockObject<T>(value: T, options?: { spy?: boolean }): MaybeMockedDeep<T>
+```
+
+```ts
+const original = {
+  simple: () => 'value',
+  nested: { method: () => 'real' },
+}
+
+// replace all methods with vi.fn()
+const mocked = vi.mockObject(original)
+expect(mocked.simple()).toBe(undefined)
+mocked.simple.mockReturnValue('mocked')
+
+// spy while keeping the original implementation
+const spied = vi.mockObject(original, { spy: true })
+expect(spied.simple()).toBe('value')
+expect(spied.simple).toHaveBeenCalled()
+```
+
+With `spy: true`, `vi.mockObject` does not copy objects. It returns the same `original` object and replaces its methods, including the methods of nested objects and class prototypes, with spies in place (v5.1.0).
+
+### vi.when() (v5.0.0)
+
+Defines per-argument behaviors on a spy, replacing its implementation for the duration of the `when` chain.
+
+```ts
+interface WhenOptions {
+  onUnmatched?: 'throw' | 'passthrough' | ((...args: unknown[]) => unknown)
+}
+
+interface BehaviorOptions {
+  times?: number
+}
+
+function when(spy: Mock, options?: WhenOptions): When
+```
+
+Call `.calledWith(...args)` on the returned object to specify which call arguments to match, then chain one or more `then*` methods. Arguments are matched with the same deep equality as `toEqual` and support asymmetric matchers such as `expect.any()`.
+
+```ts
+const spy = vi.fn()
+
+vi.when(spy)
+  .calledWith(1)
+  .thenReturn('one')
+  .calledWith(2)
+  .thenReturn('two')
+
+expect(spy(1)).toBe('one')
+expect(spy(2)).toBe('two')
+```
+
+| Method | Description |
+| --- | --- |
+| `thenReturn(value, options?)` | Returns `value`. |
+| `thenReturnOnce(value)` | Returns `value` once, then falls back. |
+| `thenThrow(error, options?)` | Throws `error`. |
+| `thenThrowOnce(error)` | Throws `error` once, then falls back. |
+| `thenResolve(value, options?)` | Returns a resolved `Promise` with `value`. |
+| `thenResolveOnce(value)` | Resolves once, then falls back. |
+| `thenReject(error, options?)` | Returns a rejected `Promise` with `error`. |
+| `thenRejectOnce(error)` | Rejects once, then falls back. |
+
+The optional `times` option limits how many times a behavior applies before being exhausted. Behaviors registered for the same arguments are consumed last-in-first-out. When called with arguments that match no registered behavior, the spy falls through to its original implementation by default; `onUnmatched`: `'passthrough'` (default), `'throw'` (throws an error listing the unmatched arguments), or a function called with the unmatched arguments. The `When` object supports the `toHaveBeenExhausted` assertion. With Explicit Resource Management, `using w = vi.when(spy)...` restores the spy's original implementation when the block exits.
+
+### vi.isWhenChain() (v5.0.0)
+
+```ts
+function isWhenChain(input: object): input is When
+```
+
+Returns `true` if the given value is a `When` chain created by `vi.when`; narrows the type in TypeScript.
+
+```ts
+const spy = vi.fn()
+const w = vi.when(spy).calledWith(1).thenReturn(0)
+
+expect(vi.isWhenChain(w)).toBe(true)
+expect(vi.isWhenChain(spy)).toBe(false)
+```
+
+## Module Mocking
 
 ### vi.mock()
 
-モジュール全体をモックに置換する。ファイル先頭にホイストされる。
+Replaces an entire module with a mock. Hoisted to the top of the file.
 
 ```ts
 vi.mock(modulePath: string, factory?: () => unknown): void
 ```
 
 ```ts
-// オートモック（全エクスポートが vi.fn() になる）
+// automock (all exports become vi.fn())
 vi.mock('./utils')
 
-// ファクトリモック
+// factory mock
 vi.mock('./api', () => ({
   fetchUser: vi.fn().mockResolvedValue({ id: 1, name: 'Alice' }),
 }))
 
-// 部分モック
+// partial mock
 vi.mock('./utils', async (importOriginal) => {
   const actual = await importOriginal<typeof import('./utils')>()
   return {
@@ -88,17 +177,23 @@ vi.mock('./utils', async (importOriginal) => {
 })
 ```
 
+Without a factory, Vitest looks for a file with the same name in a `__mocks__` folder (v5.1.0 resolution rules):
+
+- If the path is a package name, such as `axios` or `@company/utils/format`, Vitest looks in the `__mocks__` folder in the project root (default `process.cwd()`) for a file with this path and any extension, for example `__mocks__/@company/utils/format.ts`. This also applies to a package linked from outside `node_modules`, such as a workspace package in a monorepo.
+- If the module resolves to a file outside `node_modules`, Vitest looks in the `__mocks__` folder next to that file for a file with the same name and extension, for example `src/__mocks__/increment.js` for `src/increment.js`. For a package name, Vitest does this only if the root `__mocks__` folder does not have the file.
+- Files in other `deps.moduleDirectories` are treated like files in `node_modules`.
+
 ### vi.doMock()
 
-ホイストされない `vi.mock`。次の動的 import に適用される。
+A non-hoisted version of `vi.mock`. Applies to the next dynamic import.
 
 ### vi.unmock() / vi.doUnmock()
 
-モックレジストリからモジュールを除去し、元のモジュールを復元する。
+Removes a module from the mock registry and restores the original module.
 
 ### vi.importActual()
 
-モックをバイパスして元のモジュールをインポートする。
+Imports the original module, bypassing mocks.
 
 ```ts
 vi.mock('./config', async (importOriginal) => {
@@ -109,17 +204,17 @@ vi.mock('./config', async (importOriginal) => {
 
 ### vi.importMock()
 
-オートモック版のモジュールをインポートする。
+Imports the automocked version of a module.
 
 ### vi.resetModules()
 
-モジュールキャッシュをクリアし、再インポート時に再評価させる。
+Clears the module cache so modules are re-evaluated on the next import.
 
-## オブジェクトスパイ
+## Object Spies
 
 ### vi.spyOn()
 
-既存オブジェクトのメソッドにスパイを設定する。元の実装はデフォルトで保持。
+Sets up a spy on an existing object's method. Keeps the original implementation by default.
 
 ```ts
 vi.spyOn<T, K extends keyof T>(object: T, method: K, accessType?: 'get' | 'set'): MockInstance
@@ -135,40 +230,40 @@ spy.mockRestore()
 vi.spyOn(obj, 'value', 'get').mockReturnValue(100)
 ```
 
-## モック管理
+## Mock Management
 
 | Method | Description |
 |--------|-------------|
-| `vi.clearAllMocks()` | 全スパイの `.mockClear()` を呼ぶ |
-| `vi.resetAllMocks()` | 全スパイの `.mockReset()` を呼ぶ |
-| `vi.restoreAllMocks()` | 全スパイの元の実装を復元 |
+| `vi.clearAllMocks()` | Calls `.mockClear()` on all spies |
+| `vi.resetAllMocks()` | Calls `.mockReset()` on all spies |
+| `vi.restoreAllMocks()` | Restores the original implementation on all spies |
 
-## 環境・グローバルスタブ
+## Environment and Global Stubs
 
 ### vi.stubEnv()
 
-環境変数を一時的に変更する。
+Temporarily changes an environment variable.
 
 ```ts
 vi.stubEnv('NODE_ENV', 'production')
 vi.stubEnv('API_URL', 'https://test.example.com')
-vi.unstubAllEnvs() // 全復元
+vi.unstubAllEnvs() // restore all
 ```
 
 ### vi.stubGlobal()
 
-グローバル変数を一時的に変更する。
+Temporarily changes a global variable.
 
 ```ts
 vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ json: () => ({}) }))
-vi.unstubAllGlobals() // 全復元
+vi.unstubAllGlobals() // restore all
 ```
 
-## フェイクタイマー
+## Fake Timers
 
 ### vi.useFakeTimers()
 
-`setTimeout`, `setInterval`, `Date` 等をフェイクに置換する。
+Replaces `setTimeout`, `setInterval`, `Date`, etc. with fakes.
 
 ```ts
 vi.useFakeTimers(config?: FakeTimerInstallOpts): void
@@ -176,23 +271,40 @@ vi.useFakeTimers(config?: FakeTimerInstallOpts): void
 
 | Method | Description |
 |--------|-------------|
-| `vi.useFakeTimers()` | フェイクタイマーを有効化 |
-| `vi.useRealTimers()` | リアルタイマーに復元 |
-| `vi.advanceTimersByTime(ms)` | 指定ミリ秒分タイマーを進める |
-| `vi.advanceTimersByTimeAsync(ms)` | 非同期版 |
-| `vi.advanceTimersToNextTimer()` | 次のタイマーまで進める |
-| `vi.advanceTimersToNextTimerAsync()` | 非同期版 |
-| `vi.advanceTimersToNextFrame()` | `requestAnimationFrame` コールバックを進める |
-| `vi.runAllTimers()` | 全タイマーを実行（無限ループ防止: 10,000 回制限） |
-| `vi.runAllTimersAsync()` | 非同期版 |
-| `vi.runOnlyPendingTimers()` | 現在キューにあるタイマーのみ実行 |
-| `vi.runOnlyPendingTimersAsync()` | 非同期版 |
-| `vi.setSystemTime(date)` | `Date.now()` / `new Date()` を固定値に設定 |
-| `vi.getRealSystemTime()` | 実際のシステム時刻を取得 |
-| `vi.getMockedSystemTime()` | モック中の Date を取得（未モック時は `null`） |
-| `vi.getTimerCount()` | キュー内のタイマー数 |
-| `vi.clearAllTimers()` | 全タイマーを実行せずに削除 |
-| `vi.isFakeTimers()` | フェイクタイマーが有効かどうか |
+| `vi.useFakeTimers()` | Enables fake timers |
+| `vi.useRealTimers()` | Restores real timers |
+| `vi.advanceTimersByTime(ms)` | Advances timers by the given number of milliseconds |
+| `vi.advanceTimersByTimeAsync(ms)` | Async version |
+| `vi.advanceTimersToNextTimer()` | Advances to the next timer |
+| `vi.advanceTimersToNextTimerAsync()` | Async version |
+| `vi.advanceTimersToNextFrame()` | Advances `requestAnimationFrame` callbacks |
+| `vi.runAllTicks()` | Calls every microtask that was queued by `process.nextTick` (also runs microtasks scheduled by themselves); `function runAllTicks(): Vitest` |
+| `vi.runAllTimers()` | Runs all timers (infinite-loop guard: 10,000 iteration limit) |
+| `vi.runAllTimersAsync()` | Async version |
+| `vi.runOnlyPendingTimers()` | Runs only timers currently in the queue |
+| `vi.runOnlyPendingTimersAsync()` | Async version |
+| `vi.setSystemTime(date)` | Fixes `Date.now()` / `new Date()` to a given value; accepts `string \| number \| Date \| Temporal.Instant \| Temporal.ZonedDateTime` (Temporal types: v5.1.0) |
+| `vi.getRealSystemTime()` | Gets the actual system time |
+| `vi.getMockedSystemTime()` | Gets the mocked Date (`null` if not mocked) |
+| `vi.getTimerCount()` | Number of timers in the queue |
+| `vi.clearAllTimers()` | Removes all timers without running them |
+| `vi.isFakeTimers()` | Whether fake timers are enabled |
+| `vi.setTimerTickMode(mode)` | Sets the timer tick mode (v4.1.0+) |
+
+### vi.setTimerTickMode() (v4.1.0+)
+
+Sets the tick mode for fake timers.
+
+| Mode | Description |
+|------|-------------|
+| `'manual'` | Manual control via `vi.advanceTimersByTime()` etc. (default) |
+| `'nextTimerAsync'` | Automatically advances async timers to the next timer |
+| `'interval'` | Automatically advances timers at a given interval |
+
+```ts
+vi.useFakeTimers()
+vi.setTimerTickMode('nextTimerAsync')
+```
 
 ```ts
 beforeEach(() => { vi.useFakeTimers() })
@@ -211,11 +323,11 @@ it('mocks current date', () => {
 })
 ```
 
-## ユーティリティ
+## Utilities
 
 ### vi.hoisted()
 
-`vi.mock` ファクトリ内で外部変数を参照するためのホイスト機構。
+A hoisting mechanism for referencing external variables inside a `vi.mock` factory.
 
 ```ts
 const mockFetch = vi.hoisted(() => vi.fn())
@@ -225,7 +337,7 @@ mockFetch.mockResolvedValue({ data: [] })
 
 ### vi.waitFor()
 
-コールバックが成功するまでリトライする。
+Retries a callback until it succeeds.
 
 ```ts
 await vi.waitFor(() => {
@@ -233,30 +345,97 @@ await vi.waitFor(() => {
 }, { timeout: 5000, interval: 100 })
 ```
 
+The `message` option (v5.1.0) describes what the callback waits for. If the wait fails, Vitest adds the message to the start of the error; the message also names the step in the trace timeline (`experimental.traceTimeline`).
+
+```ts
+await vi.waitFor(() => server.ping(), { message: 'server started' })
+// Error: server started: connect ECONNREFUSED
+```
+
+If `vi.useFakeTimers` is used, `vi.waitFor` automatically calls `vi.advanceTimersByTime(interval)` in every check callback.
+
 ### vi.waitUntil()
 
-コールバックが truthy を返すまで待機する。
+Waits until a callback returns a truthy value.
 
 ```ts
 const result = await vi.waitUntil(() => fetchStatus() === 'ready')
 ```
 
-### vi.mocked()
-
-TypeScript 用のモック型ヘルパー。
+Like `vi.waitFor`, `vi.waitUntil` accepts a `message` option (v5.1.0) that prefixes the error and names the step in the trace timeline. With fake timers it also calls `vi.advanceTimersByTime(interval)` in every check callback.
 
 ```ts
-vi.mocked(myFn) // MockInstance<typeof myFn> として型推論
-vi.mocked(obj, { deep: true }) // ディープモック型
+await vi.waitUntil(() => db.users.findByName('alice'), { message: 'user saved' })
+// Error: user saved: Timed out in waitUntil!
+```
+
+### vi.mocked()
+
+A TypeScript helper for mock types.
+
+```ts
+vi.mocked(myFn) // inferred as MockInstance<typeof myFn>
+vi.mocked(obj, { deep: true }) // deep mock type
 ```
 
 ### vi.dynamicImportSettled()
 
-全ての動的 import の完了を待つ。
+Waits for all dynamic imports to settle.
 
-## 関連
+### vi.setConfig()
+
+Overrides Vitest configuration for the current test file.
+
+```ts
+vi.setConfig({ testTimeout: 10000, fakeTimers: { now: new Date(2024, 0, 1) } })
+```
+
+### vi.resetConfig()
+
+Reverts configuration changed by `vi.setConfig()`.
+
+```ts
+afterAll(() => {
+  vi.resetConfig()
+})
+```
+
+### vi.defineHelper() (v4.1.0+)
+
+Defines a custom assertion helper. Formats error stack traces to point to the caller.
+
+```ts
+const assertPositive = vi.defineHelper((value: number) => {
+  expect(value).toBeGreaterThan(0)
+})
+
+test('is positive', () => {
+  assertPositive(42) // error stack points to this line
+})
+```
+
+## Notes
+
+Vitest 5 changes (source: Migrating to Vitest 5.0, vitest.dev/guide/migration, and the `vi` API page; docs at tag `v5.1.0`):
+
+- `vi.mock`, `vi.unmock`, and `vi.hoisted` called inside a function, block, or `describe` / `test` callback now throw (previously a warning). Move them to the top level of the file. `vi.doMock` and `vi.doUnmock` are not hoisted and can still be called anywhere.
+- Class mocks keep prototype methods: instances created from `vi.fn(Dog)`, `vi.spyOn`, or `mockImplementation(class ...)` chain to the implementation class's prototype and pass `instanceof` checks against the original class. Overriding methods on the mock's prototype still works, and `mockReset` reverts the chain.
+- Browser mode: exports of a `vi.mock` call without a factory return `undefined` by default; pass `{ spy: true }` or provide a factory.
+- Fake timers and `vi.setSystemTime()` also mock `Temporal` (`Temporal.Now`) when it is available globally; `Temporal` is in the default `toFake` set. Keep it native with `vi.useFakeTimers({ toNotFake: ['Temporal'] })`. Without fake timers, `vi.setSystemTime()` mocks only `Date.*` and `Temporal.Now.*`.
+- `clearMocks` defaults to `true`: `vi.clearAllMocks()` runs before each test (see [Config](../guide/config.md)).
+
+### Vitest 5.1 changes
+
+- `vi.setSystemTime()` and the `now` option of `vi.useFakeTimers()` accept `Temporal.Instant` and `Temporal.ZonedDateTime`. Vitest uses the moment represented by a `ZonedDateTime` as the mocked time and leaves the environment's time zone unchanged.
+- `vi.useFakeTimers({ fakeNodeBuiltins: true })` also fakes `node:timers` and `node:timers/promises` (`fakeTimers.fakeNodeBuiltins`, default `false`).
+- `vi.waitFor` / `vi.waitUntil` accept `message`; fake timers advance automatically while `vi.waitFor`, `vi.waitUntil`, and `expect.poll` wait (see [Mocking timers](../patterns/mocking-timers.md)).
+- `vi.mock` without a factory resolves `__mocks__` files by the rules above; `vi.mockObject(..., { spy: true })` mutates the original object in place.
+- Source: https://vitest.dev/api/vi (Vitest v5.1.0)
+
+## Related
 
 - [Test API](./test-api.md)
-- [Expect マッチャー](./expect.md)
-- [モックパターン](../patterns/mocking.md)
-- [非同期テストパターン](../patterns/async.md)
+- [Expect Matchers](./expect.md)
+- [Mocking patterns](../patterns/mocking.md)
+- [Conditional mocking (vi.when)](../recipes/conditional-mocking.md)
+- [Async testing patterns](../patterns/async.md)

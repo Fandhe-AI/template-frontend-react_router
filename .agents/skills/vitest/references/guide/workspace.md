@@ -1,8 +1,8 @@
-# ワークスペース
+# Workspace
 
-モノレポや異なるテスト設定を単一プロセスで実行するための機能。
+> **Deprecated**: standalone workspace configuration via `vitest.workspace.ts` is deprecated. Migrate to the `test.projects` option in `vitest.config.ts`.
 
-## 基本設定
+## Signature / Usage
 
 ```ts
 // vitest.config.ts
@@ -15,17 +15,17 @@ export default defineConfig({
 })
 ```
 
-## プロジェクト検出
+## Options / Props
 
-glob パターンにマッチするフォルダが個別プロジェクトとして扱われる。
-config ファイルがなくてもプロジェクトとして認識される。
+| Option | Description |
+|--------|-------------|
+| `projects` | Glob patterns and/or inline project configs; folders matching the glob are treated as individual projects |
 
-認識される config ファイル名:
-- `vitest.config.ts` / `vite.config.js`
-- `vitest.unit.config.ts` / `vite.e2e.config.js`
-- `vitest.<name>.config.*`
+## Notes
 
-### 除外
+- Project detection: folders matching the glob pattern are treated as individual projects. A project is recognized even without a config file.
+  Recognized config file names: `vitest.config.ts` / `vite.config.js`, `vitest.unit.config.ts` / `vite.e2e.config.js`, `vitest.<name>.config.*`
+- Exclusion:
 
 ```ts
 projects: [
@@ -34,9 +34,7 @@ projects: [
 ]
 ```
 
-## インライン設定
-
-glob パターンとインライン設定を混在可能。
+- Inline config can be mixed with glob patterns:
 
 ```ts
 projects: [
@@ -52,11 +50,7 @@ projects: [
 ]
 ```
 
-## 設定の継承
-
-### extends オプション
-
-`extends: true` でルートレベルの設定を継承:
+- Config inheritance via `extends`: `extends: true` inherits the root-level config. Since Vitest 5.0 this is the default for inline projects (`extends: false` opts out; arrays such as `setupFiles` are concatenated, not overridden). Projects referenced as config files or directories do not inherit root options. In v4 and earlier, `extends: true` had to be set explicitly.
 
 ```ts
 {
@@ -68,7 +62,7 @@ projects: [
 }
 ```
 
-### mergeConfig
+- `mergeConfig`:
 
 ```ts
 import { defineProject, mergeConfig } from 'vitest/config'
@@ -82,23 +76,26 @@ export default mergeConfig(
 )
 ```
 
-## プロジェクト指定実行
+- Running a specific project:
 
 ```bash
-# 特定プロジェクト
+# single project
 npm run test -- --project e2e
 
-# 複数プロジェクト
+# multiple projects
 npm run test -- --project e2e --project unit
 ```
 
-## プロジェクト設定で使えないオプション
+- Vitest 5 (docs at tag `v5.1.0`):
+  - A referenced config file that declares its own `projects` provides those nested projects. Merging a root config that defines `projects` into a project config can fail at startup; merge a shared config instead (as in the `mergeConfig` example above).
+  - `sharedViteServer` (default `true`; CLI `--sharedViteServer=false`): inline projects that do not change the Vite config reuse the declaring config's Vite server and transform cache. A project gets its own server when it defines Vite options such as `plugins` or `resolve`, has an `extends` that does not point to the declaring config, or sets test options like `alias`, `browser`, `css`, `deps.moduleDirectories`, `deps.optimizer`, `mode`, or `root`. Referenced config files / directories always get their own server. Plugins in a shared config are instantiated once, so their `config` hooks do not see per-project test options. Debug with `DEBUG=vitest:projects`.
+  - The `projects` option is not supported inside an inline project configuration.
+- Options not available in project-level config:
+  - `coverage` — process-wide setting only
+  - `reporters` — root level only
+  - `resolveSnapshotPath` — the root resolver applies
 
-- `coverage` — プロセス全体設定のみ
-- `reporters` — ルートレベルのみ
-- `resolveSnapshotPath` — ルートのリゾルバが適用
+## Related
 
-## 関連
-
-- [設定](./config.md)
-- [テスト環境](./environment.md)
+- [Config](./config.md)
+- [Test Environment](./environment.md)

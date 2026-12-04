@@ -1,10 +1,8 @@
-# TypeDoc — Inline Tags
-
-インラインタグはコメントテキスト中に `{@tag}` の形式で埋め込むタグ。
+# Tags Inline
 
 | Name | Description | Path |
 |------|-------------|------|
-| `@include` | 外部ファイルの内容をインライン挿入（@includeCode 含む） | [./include.md](./include.md) |
-| `@inheritDoc` | 親クラスや参照先からドキュメントを継承 | [./inheritDoc.md](./inheritDoc.md) |
-| `@label` | 宣言にラベルを付与（@link のターゲットに使用） | [./label.md](./label.md) |
-| `@link` | 他の宣言やURLへのリンク（@linkcode, @linkplain 含む） | [./link.md](./link.md) |
+| @include / @includeCode | Inline tags that embed the content of an external file directly into a doc comment. `@include` inserts Markdown content verbatim; `@includeCode` inserts the file content as a fenced code block (with syntax highlighting based on the file extension). | [include.md](./include.md) |
+| @inheritDoc | An inline tag that copies documentation from another reflection (symbol). Follows the TSDoc spec, under which only specific documentation elements are copied. | [inheritDoc.md](./inheritDoc.md) |
+| @label | An inline tag that assigns a name to an overloaded function signature. The assigned name can then be referenced via a declaration reference. Conforms to the TSDoc spec (https://tsdoc.org/pages/tags/label/). | [label.md](./label.md) |
+| @link / @linkcode / @linkplain | Inline tags that create a link to another reflection (symbol), a URL, or similar target. Follows the TSDoc spec. Three variants exist, differing in how the link text is rendered. | [link.md](./link.md) |
