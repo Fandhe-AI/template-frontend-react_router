@@ -37,11 +37,10 @@ Claude Code で利用可能なスキル。ローカルスキル（`.claude/skill
 
 Figma MCP サーバーとの連携が必要。
 
-| スキル                       | 説明                                     | ソース                 |
-| ---------------------------- | ---------------------------------------- | ---------------------- |
-| `implement-design`           | Figma デザインをコードに変換             | figma/mcp-server-guide |
-| `code-connect-components`    | Figma コンポーネントとコードのマッピング | figma/mcp-server-guide |
-| `create-design-system-rules` | デザインシステムルールの自動生成         | figma/mcp-server-guide |
+| スキル                 | 説明                                     | ソース                 |
+| ---------------------- | ---------------------------------------- | ---------------------- |
+| `figma-design-to-code` | Figma デザインをコードに変換             | figma/mcp-server-guide |
+| `figma-code-connect`   | Figma コンポーネントとコードのマッピング | figma/mcp-server-guide |
 
 ### ライブラリリファレンススキル
 
