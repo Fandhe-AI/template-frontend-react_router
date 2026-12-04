@@ -1,14 +1,13 @@
 # Guides
 
-Biome の導入・設定・移行に関するガイド。
-
-| ファイル | 説明 | パス |
-|---------|------|------|
-| getting-started | インストール・初期設定・基本コマンド（format, lint, check） | [./getting-started.md](./getting-started.md) |
-| manual-installation | スタンドアロンバイナリ・Homebrew・Docker・プラットフォーム対応 | [./manual-installation.md](./manual-installation.md) |
-| configure-biome | 設定ファイルの作成・探索順序・files/includes・overrides | [./configure-biome.md](./configure-biome.md) |
-| big-projects | モノレポ対応・extends・ネスト設定・NPM パッケージ共有 | [./big-projects.md](./big-projects.md) |
-| upgrade-to-biome-v2 | v2 移行ガイド・破壊的変更・biome migrate | [./upgrade-to-biome-v2.md](./upgrade-to-biome-v2.md) |
-| migrate-eslint-prettier | ESLint + Prettier からの移行・biome migrate eslint/prettier | [./migrate-eslint-prettier.md](./migrate-eslint-prettier.md) |
-| integrate-in-vcs | VCS 統合・.gitignore・--changed・--staged | [./integrate-in-vcs.md](./integrate-in-vcs.md) |
-| investigate-slowness | パフォーマンス調査・トレーシング・jq 分析 | [./investigate-slowness.md](./investigate-slowness.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| Big Projects | 大規模プロジェクトやモノレポで Biome を効果的に設定する方法。 | [big-projects.md](./big-projects.md) |
+| Configure Biome | 設定ファイルは biome.json / biome.jsonc。プロジェクトルートに配置… | [configure-biome.md](./configure-biome.md) |
+| Set up your editor | Biome comes with a language server, so editor extensions give you… | [editors.md](./editors.md) |
+| Getting Started | package.json を持つプロジェクトで 3 ステップで最初の biome check まで… | [getting-started.md](./getting-started.md) |
+| Integrate in VCS | VCS 統合はオプション機能であり、明示的に有効化する必要がある。 | [integrate-in-vcs.md](./integrate-in-vcs.md) |
+| Investigate Slowness | パフォーマンスの問題が発生した場合、まず以下を確認する: | [investigate-slowness.md](./investigate-slowness.md) |
+| Manual Installation | Biome は npm パッケージと standalone 実行ファイルで配布される… | [manual-installation.md](./manual-installation.md) |
+| Migrate from ESLint & Prettier | ESLint / Prettier の設定を 1 コマンドで同等の biome.json に変換… | [migrate-eslint-prettier.md](./migrate-eslint-prettier.md) |
+| Upgrade to Biome v2 | パッケージを更新し biome migrate --write で設定を自動移行する… | [upgrade-to-biome-v2.md](./upgrade-to-biome-v2.md) |

@@ -1,5 +1,13 @@
 # Supabase CLI: プロジェクト・その他コマンド
 
+## Signature / Usage
+
+```bash
+supabase <command> [flags]
+```
+
+各コマンドは以下の節に記載する。
+
 ## プロジェクト管理
 
 ### supabase projects list
@@ -35,6 +43,7 @@ supabase projects create <name>
 | `--region <region>` | リージョン（必須） |
 | `--db-password <password>` | DB パスワード |
 | `--plan <plan>` | プラン（`free`, `pro`） |
+| `--yes` | 確認を承認（CLI v3。非対話・JSON・agent 実行では必須。create は既定 Yes） |
 
 #### 使用例
 
@@ -53,6 +62,8 @@ supabase projects create "My New App" \
 supabase projects delete --ref <project-ref>
 ```
 
+CLI v3 では確認プロンプトの既定が No。非対話・JSON・agent 実行では `--yes` が必須。
+
 ### supabase projects api-keys
 
 プロジェクトの API キーを表示する。
@@ -61,6 +72,8 @@ supabase projects delete --ref <project-ref>
 supabase projects api-keys --project-ref <ref>
 ```
 
+`--project-ref` は CLI v3 で deprecated（v4 で削除）。`--remote` を使用（`link` の `--project-ref` は v3 公式で非 deprecated 扱い）。
+
 #### 出力例
 
 ```
@@ -68,6 +81,90 @@ supabase projects api-keys --project-ref <ref>
 ───────────┼──────────────────────────────────────────────────
  anon      │ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
  service_role │ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+### supabase bootstrap
+
+Bootstrap a Supabase project from a starter template.
+
+```bash
+supabase bootstrap [template] [flags]
+```
+
+## カスタムドメイン
+
+### supabase domains
+
+Manage custom domain names for Supabase projects. Use of custom domains and vanity subdomains is mutually exclusive.
+
+```bash
+# Activate the custom hostname for a project
+supabase domains activate
+
+# Create a custom hostname（CNAME レコードが Supabase プロジェクトのサブドメインを指している前提）
+supabase domains create [flags]
+
+# Get the current custom hostname config
+supabase domains get
+
+# Re-verify the custom hostname config for your project
+supabase domains reverify
+
+# Deletes the custom hostname config for your project
+supabase domains delete
+```
+
+- `activate` は project が custom hostname で応答するよう再構成する。有効化後、third-party auth provider は Supabase 提供のサブドメインでは動作しなくなる（公式: Prepare to activate your domain を参照）
+
+## Postgres 設定
+
+### supabase postgres-config
+
+Manage Postgres database config.
+
+```bash
+# Get the current Postgres database config overrides
+supabase postgres-config get
+
+# Update Postgres database config
+supabase postgres-config update [flags]
+
+# Delete specific Postgres database config overrides
+supabase postgres-config delete [flags]
+```
+
+- `update`: Overriding the default Postgres config could result in unstable database behavior. Custom configuration also overrides the optimizations generated based on the compute add-ons in use.
+- `delete`: Delete specific config overrides, reverting them to their default values.
+
+## サービスバージョン
+
+### supabase services
+
+Show versions of all Supabase services.
+
+```bash
+supabase services
+```
+
+## シェル補完
+
+### supabase completion
+
+Generate the autocompletion script for the specified shell. 対応 shell: `zsh` / `bash` / `fish` / `powershell`。
+
+```bash
+supabase completion zsh [flags]
+supabase completion powershell [flags]
+supabase completion fish [flags]
+supabase completion bash
+```
+
+```bash
+# 現在のシェルセッションで有効化（zsh）
+source <(supabase completion zsh)
+
+# 毎回のセッションで有効化（zsh、1 回実行）
+supabase completion zsh > "${fpath[1]}/_supabase"
 ```
 
 ## 組織管理
@@ -102,7 +199,7 @@ supabase secrets list
 
 | フラグ | 説明 |
 |-------|------|
-| `--project-ref <ref>` | プロジェクト参照ID |
+| `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
 
 ### supabase secrets set
 
@@ -130,7 +227,8 @@ supabase secrets set --env-file .env.production
 | フラグ | 説明 |
 |-------|------|
 | `--env-file <path>` | .env ファイルからシークレットを読み込み |
-| `--project-ref <ref>` | プロジェクト参照ID |
+| `--yes` | ホスト変更の確認を承認（CLI v3。非対話・JSON・agent 実行では必須） |
+| `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
 
 ### supabase secrets unset
 
@@ -145,6 +243,13 @@ supabase secrets unset <NAME> [NAME2 ...]
 ```bash
 supabase secrets unset MY_API_KEY OLD_SECRET
 ```
+
+#### フラグ（CLI v3）
+
+| フラグ | 説明 |
+|-------|------|
+| `--yes` | ホスト変更の確認を承認（非対話・JSON・agent 実行では必須） |
+| `--dry-run` | 削除せず対象を表示 |
 
 ## ログイン
 
@@ -262,10 +367,19 @@ supabase storage rm -r ss:///avatars/temp/
 pgTAP を使用してデータベーステストを実行する。
 
 ```bash
-supabase test db
+supabase test db [path] [flags]
 ```
 
 テストファイルは `supabase/tests/` ディレクトリに配置する。
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `--remote` | リモートデータベースに対してテスト実行（CLI v3。ローカルが既定） |
+| `--db-url <string>` | 接続文字列で特定のデータベースをテスト。v3 で deprecated（v4 で削除）、`--remote=<url>` を使用 |
+| `--linked` | リンクされたプロジェクトに対してテスト実行。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+| `--local` | ローカルデータベースに対してテスト実行。v3 で deprecated（v4 で削除）、ローカルが既定 |
 
 #### テストファイル例
 
@@ -280,6 +394,131 @@ SELECT has_column('public', 'users', 'email', 'email column exists');
 SELECT * FROM finish();
 ROLLBACK;
 ```
+
+### supabase test new
+
+新しいテストファイルをボイラープレート付きで作成する。
+
+```bash
+supabase test new <name> [flags]
+```
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `-t, --template <pgtap>` | テストフレームワークのテンプレート指定 |
+
+## ブランチ管理
+
+### supabase branches create
+
+リンクされたプロジェクトのプレビューブランチを作成する。
+
+```bash
+supabase branches create [name] [flags]
+```
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `--region <region>` | ブランチのリージョン |
+| `--size <size>` | インスタンスサイズ |
+| `--with-data` | メインプロジェクトのデータを引き継ぐ |
+| `--persistent` | 永続的なブランチとして作成 |
+| `--notify-url <url>` | ブランチ作成完了通知先 URL |
+| `--project-ref <ref>` | 対象プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+
+### supabase branches list
+
+プレビューブランチ一覧を表示する。
+
+```bash
+supabase branches list [--project-ref <ref>]
+```
+
+### supabase branches get
+
+指定ブランチの詳細（接続情報等）を取得する。
+
+```bash
+supabase branches get [name] [--project-ref <ref>]
+```
+
+### supabase branches update
+
+プレビューブランチを更新する。
+
+```bash
+supabase branches update [name] [flags]
+```
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `--git-branch <branch>` | 関連付ける Git ブランチ名 |
+| `--name <name>` | ブランチ名の変更 |
+| `--status <status>` | ブランチステータスの変更 |
+| `--persistent` | 永続ブランチへの切り替え |
+
+### supabase branches pause
+
+プレビューブランチを一時停止する。
+
+```bash
+supabase branches pause [name] [--project-ref <ref>]
+```
+
+### supabase branches unpause
+
+一時停止中のプレビューブランチを再開する。
+
+```bash
+supabase branches unpause [name] [--project-ref <ref>]
+```
+
+### supabase branches delete
+
+プレビューブランチを削除する。
+
+```bash
+supabase branches delete [name] [--project-ref <ref>]
+```
+
+## シード
+
+### supabase seed buckets
+
+`supabase/config.toml` の設定に基づいてストレージバケットをシードする。
+
+```bash
+supabase seed buckets [flags]
+```
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `--linked` | リンクされたプロジェクトにシード。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+| `--local` | ローカルデータベースにシード。v3 で deprecated（v4 で削除）、ローカルが既定 |
+
+## 設定管理
+
+### supabase config push
+
+ローカルの `supabase/config.toml` の設定をリンクされたリモートプロジェクトに反映する。
+
+```bash
+supabase config push [flags]
+```
+
+#### フラグ
+
+| フラグ | 説明 |
+|-------|------|
+| `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
 
 ## SSO
 
@@ -383,7 +622,7 @@ supabase snippets list
 supabase snippets download <snippet-id>
 ```
 
-## 関連
+## Related
 
 - [Management API プロジェクト](../management-api/projects.md) — API でのプロジェクト管理
 - [Management API シークレット](../management-api/secrets.md) — API でのシークレット管理

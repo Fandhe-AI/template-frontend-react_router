@@ -1,15 +1,14 @@
 # Guides
 
-Knip の実践的なガイドドキュメント。
-
-| ページ名 | 内容 | パス |
-|---------|------|------|
-| Configuring Project Files | entry/project パターンの調整、ベストプラクティス | [./configuring-project-files.md](./configuring-project-files.md) |
-| Troubleshooting | デバッグ、trace、例外の対処 | [./troubleshooting.md](./troubleshooting.md) |
-| Handling Issues | false positive の対処法（未使用ファイル・依存・エクスポート） | [./handling-issues.md](./handling-issues.md) |
-| Issue Reproduction | バグ報告のための最小再現手順 | [./issue-reproduction.md](./issue-reproduction.md) |
-| Contributing | コントリビューション方法 | [./contributing.md](./contributing.md) |
-| Namespace Imports | namespace import のヒューリスティクスと制御 | [./namespace-imports.md](./namespace-imports.md) |
-| Performance | キャッシュ、パフォーマンス計測、最適化 | [./performance.md](./performance.md) |
-| Using Knip in CI | GitHub Actions 統合、CI 最適化 | [./using-knip-in-ci.md](./using-knip-in-ci.md) |
-| Working with CommonJS | CommonJS の require/module.exports 対応 | [./working-with-commonjs.md](./working-with-commonjs.md) |
+| Name | Description | Path |
+|------|-------------|------|
+| Adopt Knip Gradually | Roll out Knip gradually on a large or legacy codebase, starting from a baseline | [adopt-gradually.md](./adopt-gradually.md) |
+| Configuring Project Files | `entry` and `project` file patterns are fundamental to Knip. | [configuring-project-files.md](./configuring-project-files.md) |
+| Contributing | Ways to contribute to Knip, including filing reproductions, opening pull requests, and writing a plugin | [contributing.md](./contributing.md) |
+| Handling Issues | Formula: `unused files = project files - (entry files + resolved files)` | [handling-issues.md](./handling-issues.md) |
+| Issue Reproduction | Open an issue on GitHub to help improve Knip. | [issue-reproduction.md](./issue-reproduction.md) |
+| Namespace Imports | How Knip handles exports used through `import * as NS` namespace imports, with the `nsExports` and `nsTypes` issue types | [namespace-imports.md](./namespace-imports.md) |
+| Performance | How to profile and speed up Knip with `--cache`, `--performance`, `--debug`, file patterns, and per-workspace linting | [performance.md](./performance.md) |
+| Troubleshooting | Troubleshoot Knip lint issues and exceptions using exit codes, `--debug`, and `--trace` | [troubleshooting.md](./troubleshooting.md) |
+| Using Knip in CI | Run Knip in continuous integration to catch regressions, with a GitHub Actions example, exit codes, caching, and reporters | [using-knip-in-ci.md](./using-knip-in-ci.md) |
+| Working with CommonJS | Conventions for `module.exports` and `require()` so Knip detects CommonJS exports correctly and avoids false positives | [working-with-commonjs.md](./working-with-commonjs.md) |

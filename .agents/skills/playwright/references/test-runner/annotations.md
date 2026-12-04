@@ -21,6 +21,14 @@ test('skip in WebKit', async ({ page, browserName }) => {
 });
 ```
 
+Since v1.65 `test.skip()` also accepts only a description inside the test body:
+
+```typescript
+test('upload a file', async ({ page }) => {
+  test.skip('Not implemented yet');
+});
+```
+
 ## test.fail()
 
 Marks a test as expected to fail. Playwright runs the test and verifies it actually fails. If the test passes, Playwright reports an error.
@@ -113,6 +121,55 @@ test.describe('chromium only', () => {
   test('test 2', async ({ page }) => {});
 });
 ```
+
+## Test Locks
+
+You can declare named locks to prevent specific tests from running at the same time, while all other tests continue to run in parallel. Tests that share a lock name never run concurrently, even when they are declared in different files or belong to different projects. This is useful when a few tests access a shared resource that does not support concurrent access.
+
+The `details` parameter of `test()` and `test.describe()` has existed since v1.42 (`tag`, `annotation`); `lock?: string | string[]` was added to it in v1.63. `test.describe.configure({ lock })` was added in v1.64 and sets additional named locks for all tests in the enclosing scope, including nested groups; locks are added to those declared in `test.describe` details and previous `test.describe.configure` calls.
+
+```typescript
+import { test, expect } from '@playwright/test';
+
+test('update user settings', {
+  lock: 'user-settings',
+}, async ({ page }) => {
+  // This test never runs concurrently with other tests
+  // that declare the 'user-settings' lock.
+});
+
+test.describe('two tests with a lock', {
+  lock: 'user-settings',
+}, () => {
+  test('one', async ({ page }) => {
+    // ...
+  });
+
+  test('two', async ({ page }) => {
+    // ...
+  });
+});
+
+test.describe('settings', () => {
+  test.describe.configure({ lock: 'user-settings' });
+  test('reset user settings', async ({ page }) => {});
+});
+```
+
+Since v1.65 the built-in `-exclusive-` lock runs the test only when no other tests are running:
+
+```typescript
+test('restart the server', { lock: '-exclusive-' }, async () => {
+  // No other test runs while this one is running.
+});
+```
+
+See also the Test locks section in `parallelism.md`.
+
+Related:
+
+- `test.abort(message?)` (v1.60): "Aborts the currently running test by throwing an error. The test is immediately marked as failed and execution stops." Useful from inside a fixture or a route handler. `message` is optional and is included in the failure error.
+- `test.step(title, body, { box, location, params, subtitle, timeout })` and `test.step.skip`: `params` (v1.63) are "arbitrary serializable parameters describing the step", reported to the reporters as `testStep.params` and shown in the trace viewer; `subtitle` (v1.63) "complements the title, for example the target of the step", reported as `testStep.subtitle` and shown next to the title in test reports and the trace viewer.
 
 ## Tagging with @
 
@@ -226,3 +283,10 @@ test('dynamic annotation', async ({ page, browser }) => {
 ```
 
 Runtime annotations appear in the same way as static annotations in HTML reports.
+
+## Notes
+
+- Since v1.65, `test.skip()`, `test.fixme()`, `test.fail()` and `test.slow()` called inside a test body also accept only a `description` (for example `test.skip('Not implemented yet')`); it is recorded in the test annotation. The `(condition, description)` forms are unchanged.
+- Since v1.65 the built-in lock name `-exclusive-` runs a test only when no other tests are running (see `parallelism.md`).
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.65.1 `docs/src/release-notes-js.md`)
+- Source: https://playwright.dev/docs/api/class-test (microsoft/playwright v1.65.1 `docs/src/test-api/class-test.md`)

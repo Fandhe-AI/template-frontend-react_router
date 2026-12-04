@@ -1,14 +1,12 @@
-# TypeDoc — Programmatic API
-
-TypeDoc をプログラマティックに使用するための主要クラス・インターフェース。
+# API
 
 | Name | Description | Path |
 |------|-------------|------|
-| `Application` | メインクラス（convert, generateDocs, generateJson, bootstrap） | [./application.md](./application.md) |
-| `Converter` | TypeScript → Reflection 変換（イベント, シンボル解決） | [./converter.md](./converter.md) |
-| `Renderer` | Reflection → HTML 出力（テーマ, ルーター, hooks） | [./renderer.md](./renderer.md) |
-| `Reflections` | Reflection 階層（Project, Declaration, Signature, Parameter, TypeParameter） | [./reflections.md](./reflections.md) |
-| `Types` | Type 階層（18種: Reference, Union, Intersection, Literal 等） | [./types.md](./types.md) |
-| `Options API` | Options クラス・プログラマティックなオプション操作 | [./options-api.md](./options-api.md) |
-| `Events` | Event システム（EventDispatcher, Converter/Renderer/Serializer イベント） | [./events.md](./events.md) |
-| `Serialization` | Serializer / Deserializer / JSONOutput インターフェース | [./serialization.md](./serialization.md) |
+| Application | TypeDoc's main entry point. Orchestrates the conversion of TypeScript source files into documentation via the `Converter` and `Renderer`. | [application.md](./application.md) |
+| Converter | Class that converts TypeScript source code into the Reflection model. Operates as a subcomponent of `Application`. | [converter.md](./converter.md) |
+| Events | TypeDoc's event system. An event dispatch mechanism spanning the full lifecycle of the `Converter` and `Renderer`. | [events.md](./events.md) |
+| Options | Class that manages TypeDoc and TypeScript option declarations. Provides type-safe option retrieval and assignment. | [options-api.md](./options-api.md) |
+| Reflections | TypeDoc's internal model. The Reflection hierarchy represents every documentable element in the source code (classes, functions, properties, and so on). | [reflections.md](./reflections.md) |
+| Renderer | Class that processes a `ProjectReflection` through a `Theme` instance and writes the resulting HTML documentation to an output directory. | [renderer.md](./renderer.md) |
+| Serialization | TypeDoc's serialization system. The `Serializer` and `Deserializer` classes convert between the Reflection model and JSON. | [serialization.md](./serialization.md) |
+| Types | TypeDoc's type system. 18 `Type` subclasses representing TypeScript types. | [types.md](./types.md) |

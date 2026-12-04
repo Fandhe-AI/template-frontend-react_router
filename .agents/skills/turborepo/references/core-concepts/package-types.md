@@ -1,53 +1,37 @@
 # Package Types
 
-## Application Packages
+## Usage
 
-ワークスペースから直接デプロイするために設計されたパッケージ。
+Turborepo distinguishes two types of packages.
 
-- 通常 `./apps` ディレクトリに配置
-- Next.js、Svelte、Vite、CLI アプリなど
-- パッケージグラフの「終端ノード」として機能
-- 通常は他のパッケージの依存関係としてインストールしない
+**Application Packages** — packages deployed from the workspace (Next.js, Svelte, Vite, or CLI applications, commonly in the `./apps` directory).
 
-## Library Packages
+- Best practice: they are the "end" of the Package Graph and are not installed into other packages. CI/CD pipelines most often finalize at these nodes of the Package and Task Graphs.
+- Installing an Application Package into another package should be the exception (rethink the structure if it happens often). Example exception: a package handling end-to-end testing can depend on the Application Package so it is aware of re-deploys.
 
-ワークスペース全体で共有されるコードを含むパッケージ。
+**Library Packages** — packages containing code shared around the workspace.
 
-- 単独ではデプロイ不可
-- 「Internal Packages」とも呼ばれる
+- Not independently deployable; they support Application Packages to create the final deployables.
+- Also referred to as Internal Packages, which have their own sub-types.
 
-## Internal Packages の3つのコンパイル戦略
-
-### 1. Just-in-Time（JIT）パッケージ
-
-アプリケーションのバンドラーが TypeScript ソースファイルを直接コンパイル。
-
-- 設定が最小限で済む
-- ビルドステップ不要
-- 制限: トランスパイル可能なコンシューマーでのみ動作、TypeScript の `paths` 使用不可、Turborepo のビルドキャッシュ不可
-
-### 2. Compiled Packages
-
-`tsc` 等でコンパイル。Turborepo がビルド出力をキャッシュ可能。
+An Application Package installs a Library Package as a workspace dependency (pnpm / bun syntax):
 
 ```json
 {
-  "exports": {
-    "./add": {
-      "types": "./dist/add.d.ts",
-      "default": "./dist/add.js"
-    }
+  "dependencies": {
+    "@repo/ui": "workspace:*"
   }
 }
 ```
 
-### 3. Publishable Packages
+## Notes
 
-npm レジストリへの配布を準備したパッケージ。`changesets` の使用を推奨。
+- Source: https://turborepo.dev/docs/core-concepts/package-types (vercel/turborepo tag v2.11.11, `apps/docs/content/docs/core-concepts/package-types.mdx`).
+- This page's source has no code example; the snippet is from https://turborepo.dev/docs/core-concepts/internal-packages (v2.11.11).
+- The internal-package compilation strategies (Just-in-Time, Compiled, Publishable) are documented on the separate Internal Packages page (https://turborepo.dev/docs/core-concepts/internal-packages), not here.
 
-## インストール構文
+## Related
 
-| パッケージマネージャー | 構文 |
-|---|---|
-| pnpm / bun | `"@repo/ui": "workspace:*"` |
-| yarn / npm | `"@repo/ui": "*"` |
+- [Internal packages](./internal-packages.md)
+- [Package and Task Graph](./package-and-task-graph.md)
+- [Structuring a repository](../crafting-your-repository/structuring.md)

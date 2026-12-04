@@ -1,3 +1,7 @@
+---
+source: https://zod.dev/packages/core
+---
+
 # Zod Core (zod/v4/core)
 
 The foundational sub-package that exports core classes and utilities consumed by Zod and Zod Mini -- not intended for direct use.
@@ -95,7 +99,7 @@ export type $ZodTypes =
 
 ### Inheritance Diagram
 
-```
+```text
 $ZodType
   +-- $ZodString
   |     +-- $ZodStringFormat
@@ -242,6 +246,8 @@ z.safeParse(schema, "hello");
 await z.parseAsync(schema, "hello");
 await z.safeParseAsync(schema, "hello");
 ```
+
+Note: the Zod 4.6 announcement lists standalone boolean validation, `z.validate(schema, data)`, as available in Zod, Zod Mini, and Zod Core. The core package page itself lists only the four parse functions above.
 
 ## Checks
 

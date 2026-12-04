@@ -1,47 +1,74 @@
 # turbo gen
 
+## Signature / Usage
+
 ```bash
 turbo gen [subcommand] [options]
 ```
 
-エイリアス: `turbo generate`
+Alias: `turbo generate`. `run` is the default subcommand, so `turbo gen` is equivalent to `turbo generate run`.
 
-## turbo gen workspace
+## Options / Props
+
+### turbo gen workspace
 
 ```bash
 turbo gen workspace [options]
 ```
 
-| オプション | 説明 |
+| Option | Description |
 |---|---|
-| `--name` | ワークスペースの名前 |
-| `--empty` | 空のワークスペースを作成（デフォルト: `true`） |
-| `--copy` | 既存ワークスペースまたは GitHub リポジトリをコピー |
-| `--destination` | 作成先のパス |
-| `--type` | `app` または `package` |
+| `--name` | Name of the workspace |
+| `--empty` | Create an empty workspace (default: `true`) |
+| `--copy` | Copy an existing workspace or GitHub repository |
+| `--destination` | Path to create the workspace at |
+| `--type` | `app` or `package` |
+| `--root` | Root of the repository (default: directory of the root `turbo.json`) |
+| `--show-all-dependencies` | Remove the workspace-type filter when selecting dependencies |
+| `--example-path` / `-p` | Separate the branch name and example path in a GitHub URL |
 
-## turbo gen run
+### turbo gen run
 
 ```bash
 turbo gen run [generator-name] [options]
 ```
 
-| オプション | 説明 |
+| Option | Description |
 |---|---|
-| `--args` | ジェネレーターのプロンプトに直接渡す回答 |
-| `--config` | ジェネレーター設定ファイル（デフォルト: `turbo/generators/config.js`） |
-| `--root` | リポジトリルートのパス |
+| `--args` | Answers passed directly to the generator's prompts |
+| `--config` | Generator config file (default: `turbo/generators/config.js`) |
+| `--root` | Path to the repository root (default: directory with root `turbo.json`) |
 
-## @turbo/gen の型定義
+## Notes
 
-```ts
-import type { PlopTypes } from "@turbo/gen";
+- Turborepo variables: when running generator actions, Turborepo injects a `turbo` object into the action answers data.
 
-export default function generator(plop: PlopTypes.NodePlopAPI): void {
-  plop.setGenerator("name", {
-    description: "description",
-    prompts: [],
-    actions: [],
-  });
-}
-```
+  `turbo.paths`:
+
+  | Variable | Type | Description |
+  |---|---|---|
+  | `turbo.paths.cwd` | `string` | Current working directory when the generator was invoked |
+  | `turbo.paths.root` | `string` | Root directory of the Turborepo project |
+  | `turbo.paths.workspace` | `string \| undefined` | Root directory of the workspace containing the generator; `undefined` for root-level generators not within a workspace |
+
+  `turbo.configs` is an array of `TurboConfig` objects for all `turbo.json` and `turbo.jsonc` files in the repository:
+
+  | Property | Type | Description |
+  |---|---|---|
+  | `config` | `object` | Parsed contents of the Turbo configuration file |
+  | `turboConfigPath` | `string` | Absolute path to the Turbo configuration file |
+  | `workspacePath` | `string` | Absolute path to the workspace directory containing the configuration |
+  | `isRootConfig` | `boolean` | Whether the configuration is from the root of the monorepo |
+
+- `@turbo/gen` type definitions:
+  ```ts
+  import type { PlopTypes } from "@turbo/gen";
+
+  export default function generator(plop: PlopTypes.NodePlopAPI): void {
+    plop.setGenerator("name", {
+      description: "description",
+      prompts: [],
+      actions: [],
+    });
+  }
+  ```
