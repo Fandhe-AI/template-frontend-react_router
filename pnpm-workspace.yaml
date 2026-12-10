@@ -12,12 +12,11 @@ onlyBuiltDependencies:
 
 minimumReleaseAge: 10080
 
-# 共有設定のサブモジュール（packages/shared/config-*）が storybook・vitest・@vitest/coverage-v8・happy-dom を
+# 共有設定のサブモジュール（packages/shared/config-*）が storybook・vitest・@vitest/coverage-v8 を
 # exact で固定している。サブモジュールの package.json は変えられず、アプリ側だけ上げると syncpack が不一致で失敗する。
 # そのため package.json の版は据え置き、同じメジャー内の修正版へここで上書きする。
 # サブモジュール側が追従したら、この上書きは外してよい。
 overrides:
   "@vitest/coverage-v8@<4.1.12": 4.1.12
-  happy-dom@<20.14.6: 20.14.6
   storybook@<10.6.2: 10.6.2
   vitest@<4.1.12: 4.1.12
