@@ -10,8 +10,13 @@ paths:
 
 ## runner 方針
 
-- 本リポジトリは **public** のため GitHub-hosted（`ubuntu-latest`）を使う。全ジョブが該当し、例外は無い
-- public で self-hosted を使うと fork PR 経由で任意コードが実行されるリスクがあるため使わない
+- 本リポジトリは **public** のため、原則 GitHub-hosted（`ubuntu-latest`）を使う
+- 例外: 軽量の job（条件は Fandhe-AI/actions の `docs/runner-policy.md` §3。ビルド・テスト・Docker・sudo・apt・`GITHUB_TOKEN` 以外の secrets・公開系の書き込みを持たない job）は
+  `runs-on` に light-public（`gha-light-public`）を使ってよい（承認済み 2026-12-10。GitHub ホステッドの同時実行の枠を空けるため）。
+  本リポジトリはテンプレートで private の派生リポジトリへ複製されうるため、`${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}` の式で書く
+  （`pull_request`・`push`・`workflow_run`・`workflow_dispatch` のようにペイロードに `repository` があるトリガーのジョブだけ。`schedule` のジョブには使わない）。
+  前提（PR の作成を `collaborators_only` にする・ランナーグループの許可リストに入れる）と、許可リスト外の派生リポジトリでの扱いは README に書く
+- 上の軽量の job 以外で public の self-hosted を使うと、fork PR 経由で任意コードが実行されるリスクがあるため使わない。`self-hosted` などほかのセルフホストのラベルも使わない
 - 将来 private 化した場合は組織方針に従い self-hosted へ切り替える（ラベルは他リポジトリの実物を確認する）
 
 ## 必須チェックと集約ジョブ
