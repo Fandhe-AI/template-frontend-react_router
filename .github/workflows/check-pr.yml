@@ -25,7 +25,9 @@ jobs:
   changes:
     name: Detect changes
     if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    # 軽量の job のため light-public / gha-light（private の派生）で動かす（GitHub ホステッドの枠を空ける。
+    # Fandhe-AI/actions の docs/runner-policy.md §3）。ホステッドへ戻すときは ubuntu-latest にする
+    runs-on: ${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}
     permissions:
       contents: read
       pull-requests: read
@@ -109,7 +111,8 @@ jobs:
   editorconfig:
     name: EditorConfig
     if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
+    # 軽量の job（上と同じ理由）
+    runs-on: ${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}
     steps:
       - name: Checkout code
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0

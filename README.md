@@ -236,6 +236,15 @@ Claude Code のスラッシュコマンドで利用できるスキルが組み�
     - [Supabase セットアップ](docs/setup/supabase.md)（使用する場合）
     - [Chakra UI MCP セットアップ](docs/setup/chakra-ui-mcp.md)（Claude Code 利用時）
 
+1. **CI のランナー**: 一部の軽量な CI ジョブ（`changes`・`editorconfig`・`notify`）は、`runs-on` を
+    `${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}` の式で書いています。
+    Fandhe-AI の軽量なセルフホストランナー（private は `gha-light`、public は `gha-light-public`）を指し、
+    Fandhe-AI の org の外では動きません（ランナーが無くジョブが待ち続けます）。
+    - 派生リポジトリが **private** で Fandhe-AI の org にある: 式のままで `gha-light` を使います
+    - 派生リポジトリが **org の外**、または **許可リストに入っていない public**: 式を `ubuntu-latest` に書き換えます
+    - public のまま `gha-light-public` を使い続ける: PR の作成を `collaborators_only` にし、ランナーグループの許可リストへの追加を org の管理者に依頼します
+    - 組織の方針の原典は Fandhe-AI/actions の `docs/runner-policy.md` §3 です
+
 1. **開発開始**:
 
     ```sh

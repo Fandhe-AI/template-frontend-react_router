@@ -22,7 +22,9 @@ jobs:
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main' &&
       github.event.workflow_run.head_repository.full_name == github.repository
-    runs-on: ubuntu-latest
+    # 軽量の job のため light-public / gha-light（private の派生）で動かす（GitHub ホステッドの枠を空ける。
+    # Fandhe-AI/actions の docs/runner-policy.md §3）。ホステッドへ戻すときは ubuntu-latest にする
+    runs-on: ${{ github.event.repository.private && 'gha-light' || 'gha-light-public' }}
     timeout-minutes: 5
     permissions:
       actions: read
