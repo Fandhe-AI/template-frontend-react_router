@@ -12,11 +12,9 @@ onlyBuiltDependencies:
 
 minimumReleaseAge: 10080
 
-# 共有設定のサブモジュール（packages/shared/config-*）が storybook・vitest・@vitest/coverage-v8 を
-# exact で固定している。サブモジュールの package.json は変えられず、アプリ側だけ上げると syncpack が不一致で失敗する。
-# そのため package.json の版は据え置き、同じメジャー内の修正版へここで上書きする。
-# サブモジュール側が追従したら、この上書きは外してよい。
+# glob 13 は修正版が無い（GHSA-c6wh-w8c3-cv3g・GHSA-qxr8-q827-836c）。
+# @joshwooding/vite-plugin-react-docgen-typescript（storybook の依存）の宣言範囲（glob ^13）の外の 14 系へここで上げる。
+# 上流が追従したら外してよい。
+# minimatch は 11 に上げない。typedoc 0.28 が minimatch 11 で削除された matchOne を呼び、`typedoc` が失敗する。
 overrides:
-  "@vitest/coverage-v8@<4.1.12": 4.1.12
-  storybook@<10.6.2: 10.6.2
-  vitest@<4.1.12: 4.1.12
+  "glob@>=13.0.0 <14.0.6": ^14.0.7
