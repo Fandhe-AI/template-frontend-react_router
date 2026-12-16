@@ -16,6 +16,7 @@ The Makefile is a thin entry point: multi-line / conditional logic lives in `scr
 - `.claude/rules/github-actions.md` — workflow editing rules (runner policy, required checks, triggers, checklist, cache policy)
 - `.claude/rules/git-hooks.md` — lefthook rules
 - `.claude/rules/dotclaude-via-temp.md` — how to edit `.claude/`
+- `.claude/rules/context-budget.md` — context budget (always loaded: size budgets for always-loaded files, principles for adding text, reading / delegation / output habits)
 
 ## Architecture
 

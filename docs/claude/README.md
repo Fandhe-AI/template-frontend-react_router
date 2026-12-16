@@ -18,6 +18,7 @@
 │   ├── security-auditor.md
 │   └── sub-investigator.md
 ├── rules/                       # 操作ルール
+│   ├── context-budget.md
 │   ├── dotclaude-via-temp.md
 │   └── git-hooks.md
 └── skills/                      # ローカルスキル
@@ -39,7 +40,7 @@ skills-lock.json                 # スキルバージョンロック
 | [agents.md](agents.md) | 9 つのカスタムエージェントの役割・モデル・利用場面   |
 | [skills.md](skills.md) | ローカルスキル 5 つ + リファレンススキル 33 個の一覧 |
 | [mcp.md](mcp.md)       | MCP サーバー（Figma / Playwright / Chakra UI）の構成 |
-| [rules.md](rules.md)   | `.claude/` 操作ルール・Git hooks ルール              |
+| [rules.md](rules.md)   | `.claude/` 操作・Git hooks・context 予算のルール     |
 | [hooks.md](hooks.md)   | Hooks 設定（自動フォーマット・通知・セッション開始） |
 
 ## スキルソース
