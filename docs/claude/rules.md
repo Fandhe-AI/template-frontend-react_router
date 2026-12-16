@@ -60,7 +60,7 @@ rmdir _/dotclaude 2>/dev/null         # 空なら削除
 **ファイル**: `.claude/rules/context-budget.md`
 **適用対象**: 全作業（`paths:` なし。常に読み込まれる）
 
-セッション開始時に常に読み込まれる CLAUDE.md・`paths:` の無い rules と、委譲のたびに読み込まれる agents の予算、書き足すときの原則（常時ロードを純増させない・要約で縮めず原文のまま移す）、読み方・委譲・出力の扱いを定める。
+セッション開始時に常に読み込まれる CLAUDE.md・`paths:` の無い rules と、委譲のたびに読み込まれる agents の予算、書き足すときの原則、読み方・委譲・出力の扱いを定める。
 
 ## dotclaude-writer スキル
 
