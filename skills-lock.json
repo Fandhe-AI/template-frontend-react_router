@@ -71,7 +71,7 @@
       "source": "figma/mcp-server-guide",
       "sourceType": "github",
       "skillPath": "skills/figma-design-to-code/SKILL.md",
-      "computedHash": "1de0782b4c469d60101f045f79d3844be791fd998ff1ab474e800369db11e7ec"
+      "computedHash": "54c20a52736b2328e10ed587fd6f76ddc7b78c248f0d94d9787c7459e5a1967c"
     },
     "implement-issue": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -161,7 +161,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/update-docs/SKILL.md",
-      "computedHash": "1821cb007ab47fed25c6e55c39ccda7616dae6e99d9ed1675a05f1536e71ab39"
+      "computedHash": "da20f78e1bb0e17afe49339a04dabb9e3f93c6e09fa3502a3753c894ba81bd47"
     },
     "vercel-cli-with-tokens": {
       "source": "vercel-labs/agent-skills",
