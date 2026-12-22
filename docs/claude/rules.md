@@ -81,3 +81,10 @@ rmdir _/dotclaude 2>/dev/null         # 空なら削除
 | `_/playwright/output/`  | Playwright 出力（ログ・スナップショット） | MCP サーバーが自動管理     |
 | `_/local-plans/`        | 実装計画ファイル                          | `create-plan` スキルが作成 |
 | `_/.last-update-docs`   | ドキュメント更新の追跡記録                | `update-docs` スキルが管理 |
+
+## worktree 運用規約
+
+**ファイル**: `.claude/rules/worktree.md`
+**適用対象**: `_/worktrees/**`・`.claude/worktrees/**`・`.worktreeinclude`
+
+worktree の置き場を `_/worktrees/` に揃え、作成・一覧・棚卸し・削除は `manage-worktrees` スキルで行う。

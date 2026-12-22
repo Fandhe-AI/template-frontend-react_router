@@ -20,7 +20,8 @@
 ├── rules/                       # 操作ルール
 │   ├── context-budget.md
 │   ├── dotclaude-via-temp.md
-│   └── git-hooks.md
+│   ├── git-hooks.md
+│   └── worktree.md
 └── skills/                      # ローカルスキル
     ├── create-component/SKILL.md
     ├── create-slice/SKILL.md
@@ -28,7 +29,7 @@
     ├── tdd/SKILL.md
     └── update-docs/SKILL.md
 
-.agents/skills/                  # リファレンススキルライブラリ（33 スキル）
+.agents/skills/                  # リファレンススキルライブラリ（35 スキル）
 .mcp.json                        # MCP サーバー設定
 skills-lock.json                 # スキルバージョンロック
 ```
@@ -38,9 +39,9 @@ skills-lock.json                 # スキルバージョンロック
 | ファイル               | 内容                                                 |
 | ---------------------- | ---------------------------------------------------- |
 | [agents.md](agents.md) | 9 つのカスタムエージェントの役割・モデル・利用場面   |
-| [skills.md](skills.md) | ローカルスキル 5 つ + リファレンススキル 33 個の一覧 |
+| [skills.md](skills.md) | ローカルスキル 5 つ + リファレンススキル 35 個の一覧 |
 | [mcp.md](mcp.md)       | MCP サーバー（Figma / Playwright / Chakra UI）の構成 |
-| [rules.md](rules.md)   | `.claude/` 操作・Git hooks・context 予算のルール     |
+| [rules.md](rules.md)   | `.claude/` 操作・Git hooks・context 予算・worktree   |
 | [hooks.md](hooks.md)   | Hooks 設定（自動フォーマット・通知・セッション開始） |
 
 ## スキルソース

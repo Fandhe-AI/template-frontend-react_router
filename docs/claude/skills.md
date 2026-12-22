@@ -32,6 +32,8 @@ Claude Code で利用可能なスキル。ローカルスキル（`.claude/skill
 | `implement-review`    | `/implement-review`    | コード変更の品質・アーキテクチャ・規約レビュー           |
 | `implement-review-pr` | `/implement-review-pr` | GitHub PR の CI・品質・Conventional Commits 準拠レビュー |
 | `deploy-to-vercel`    | `/deploy-to-vercel`    | Vercel へのデプロイ                                      |
+| `manage-worktrees`    | `/manage-worktrees`    | worktree の作成・一覧・棚卸し・削除                      |
+| `dev-principles`      | `/dev-principles`      | 設計・実装・レビューで使う開発原則の索引                 |
 
 ### デザイン連携スキル
 
