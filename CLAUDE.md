@@ -17,6 +17,7 @@ The Makefile is a thin entry point: multi-line / conditional logic lives in `scr
 - `.claude/rules/git-hooks.md` — lefthook rules
 - `.claude/rules/dotclaude-via-temp.md` — how to edit `.claude/`
 - `.claude/rules/context-budget.md` — context budget (always loaded: size budgets for always-loaded files, principles for adding text, reading / delegation / output habits)
+- `.claude/rules/worktree.md` — worktree を作成・削除・棚卸しする前に必ず読む（`paths:` 付き。置き場は `_/worktrees/`、操作は `manage-worktrees`）
 
 ## Architecture
 
@@ -25,18 +26,7 @@ Turborepo monorepo with pnpm workspaces, organized by Feature-Sliced Design (FSD
 - **Lefthook** for git hooks (pre-commit: biome, commit-msg: commitlint; no pre-push — type check / test / knip / syncpack run in CI only. See `.claude/rules/git-hooks.md`)
 - Biome replaces ESLint + Prettier (lint + format + import sorting)
 
-## Backend (Supabase — optional)
-
-- Default backend is Supabase (Vercel × Supabase environment)
-- `supabase/` directory contains local dev config and migrations
-- `apps/web/src/lib/supabase/` provides server/client utilities
-- Supabase can be removed — see README.md "Supabase を使わない場合" section
-
-## Environment Variables
-
-- `.env.example` files define required env vars with local defaults
-- `make setup-env` auto-detects all `.env.example` and generates `.env` (skips if `.env` is newer, backs up if older)
-- Hardcoded values (URLs, timeouts) are centralized in `src/consts/env.ts` per app
+Supabase backend and environment variables: see `docs/claude-md-details.md`.
 
 ## Knip Notes
 
@@ -48,3 +38,7 @@ Turborepo monorepo with pnpm workspaces, organized by Feature-Sliced Design (FSD
 
 - Stories are auto-discovered from `packages/**/src/ui/**/*.stories.@(ts|tsx)`
 - Do not set `title` manually — auto-title from file path is used
+
+## 開発ルール
+
+- 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
