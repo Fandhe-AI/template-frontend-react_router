@@ -49,6 +49,12 @@
       "skillPath": "skills/deploy-to-vercel/SKILL.md",
       "computedHash": "9b883827e904cd6c93a98457f1ea5aaae1dfdb30ae704bddf5e9e70c9d10de36"
     },
+    "dev-principles": {
+      "source": "Fandhe-AI/agent-cli-skills",
+      "sourceType": "github",
+      "skillPath": "skills/dev-principles/SKILL.md",
+      "computedHash": "db2cf7ae80360dedb3ee2402f1d86e16e8239d86d6c229d2e0c669059805f203"
+    },
     "editorconfig": {
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
@@ -108,6 +114,12 @@
       "sourceType": "github",
       "skillPath": "skills/make/SKILL.md",
       "computedHash": "469e6f0ef76328ea5fc5260b35359033f1209ca5b788ef780bc6ad277e5ae5a1"
+    },
+    "manage-worktrees": {
+      "source": "Fandhe-AI/agent-cli-skills",
+      "sourceType": "github",
+      "skillPath": "skills/manage-worktrees/SKILL.md",
+      "computedHash": "2afc838fd9278e28c1f0a59a07d939137da470d3d3ec46175940604f3231e033"
     },
     "playwright": {
       "source": "Fandhe-AI/agent-reference-skills",
