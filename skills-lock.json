@@ -65,7 +65,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/feature-sliced-design/SKILL.md",
-      "computedHash": "ac7a3f5fceeb622a719f5438bd7355f669bb35071ccf33c2b4ba2b0b312e1c1e"
+      "computedHash": "25140ff02d251d0785b9562197c4fd93cf712537d0c57d20e5de5455846e93bf"
     },
     "figma-code-connect": {
       "source": "figma/mcp-server-guide",
