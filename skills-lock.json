@@ -5,7 +5,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/biome/SKILL.md",
-      "computedHash": "5e3edf0e68193c95f68eab3aa46c7f5c795797e53d0f3035975825e93338952c"
+      "computedHash": "d10877780bdc216863466c60331a95202db239aa12e4a56a45d79f059f5d379f"
     },
     "chakra-ui": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -17,7 +17,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/commitlint/SKILL.md",
-      "computedHash": "f5a24e36e0532b03cc5bbb7799b90422851ae5f6ddaae30dc9a7b3181c14b677"
+      "computedHash": "be93eb5398b5b75755612cd8dcc609ad2f23d9a39953abeb717e47bb9e914e1f"
     },
     "create-commit": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -59,7 +59,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/editorconfig/SKILL.md",
-      "computedHash": "ec78df057424f381f9768e143672b48e23ac26dd21f615d241fc67c6f51f219d"
+      "computedHash": "698a76c0107f2f4489a20620d5e7dbdadc18e60a38eb794677dfd71918485982"
     },
     "feature-sliced-design": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -101,13 +101,13 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/knip/SKILL.md",
-      "computedHash": "4c2a0709eabba29126e08a63f8219954118d52551118af5829b0952174ad4b19"
+      "computedHash": "abd8e8e3e2d210b714d6bd8c69587feab088f9c67bb7b3419403de524d488102"
     },
     "lefthook": {
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/lefthook/SKILL.md",
-      "computedHash": "c3a7bcc27a075583c599221c9b5663110da3d9955cdc5980a76237b92ba82358"
+      "computedHash": "e7d5d9174ecdf830b926973495437153b544929c05a8fc339264db8ca446782f"
     },
     "make": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -125,31 +125,31 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/playwright/SKILL.md",
-      "computedHash": "7f788ef4ab866fdec88642ccf425eb959e1c99481b5123f939e94b5c0a531a5d"
+      "computedHash": "0742675352425df8b4142d8a2d304aef743469ac50e36c59cd9759b6fe066944"
     },
     "react-router": {
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/react-router/SKILL.md",
-      "computedHash": "c09a614ba86a5d646c5bfda802423b84166e215bf0567a3c2da740091387d8c1"
+      "computedHash": "0f76f72c38c171e7a352b11b8922e1b8a3e2696a3b3eeb103295fe5583575945"
     },
     "storybook": {
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/storybook/SKILL.md",
-      "computedHash": "7a820e2d79027d6c1f0a1927a48ce82755f09afb3519dc2a11321a9c5c323408"
+      "computedHash": "9ec724d85e0647d6f21cb09b892111bb7acb1bdbb5950cbe4e15fba55c52f627"
     },
     "supabase": {
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/supabase/SKILL.md",
-      "computedHash": "3cc5543176f0d111e863d23ec593af680b6c54faab854b20f3ad3381ba16226b"
+      "computedHash": "4214f15a908ce3f609ca736be9aaecc0d6c17aa3b679109ce73fac01fdd1a8f6"
     },
     "syncpack": {
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/syncpack/SKILL.md",
-      "computedHash": "c7dc37597b2dd5b714ee92e540ca73ed5e619dbafa6279570900d5e4dce64762"
+      "computedHash": "6641e3ab1423b6f3f6216a6df5bdbc286b649710d73a9a80d5e41e290b52eaba"
     },
     "tsdoc": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -161,7 +161,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/turborepo/SKILL.md",
-      "computedHash": "35e7012180a463ba1c586569df334962631319cb69962814c07b71512b161617"
+      "computedHash": "50373c2ba1bdb48ddc10ce9ad9b959cf5dfe42f0f6a84ac8bb815dd1686f75ff"
     },
     "typedoc": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -197,7 +197,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/vitest/SKILL.md",
-      "computedHash": "a9889112a8b3fff5068030d5278514e69178c7b70766d59cffb817aa3de9c339"
+      "computedHash": "c62d21927a9bc74f889c276199859d13a66f324cb42833f0e66897f24c8a3f85"
     },
     "web-design-guidelines": {
       "source": "vercel-labs/agent-skills",
@@ -209,7 +209,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/zod/SKILL.md",
-      "computedHash": "301dc8a36b24717f1056babd2411fee0cb092e360ce1a1520d0a8ff50acb5c5a"
+      "computedHash": "9cd9bedb3e21741f27fae4348123f4f700f72346a4757d7403cde79b138a35a6"
     }
   }
 }
