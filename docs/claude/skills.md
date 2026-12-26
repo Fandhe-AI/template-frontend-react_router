@@ -34,6 +34,7 @@ Claude Code で利用可能なスキル。ローカルスキル（`.claude/skill
 | `deploy-to-vercel`    | `/deploy-to-vercel`    | Vercel へのデプロイ                                      |
 | `manage-worktrees`    | `/manage-worktrees`    | worktree の作成・一覧・棚卸し・削除                      |
 | `dev-principles`      | `/dev-principles`      | 設計・実装・レビューで使う開発原則の索引                 |
+| `decide-before-ask`   | `/decide-before-ask`   | 質問・確認の前の判定                                     |
 
 ### デザイン連携スキル
 
