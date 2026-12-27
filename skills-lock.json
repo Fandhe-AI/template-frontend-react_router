@@ -11,7 +11,7 @@
       "source": "Fandhe-AI/agent-reference-skills",
       "sourceType": "github",
       "skillPath": "skills/chakra-ui/SKILL.md",
-      "computedHash": "0a602ac1d78dc7f3bbfb1398caed47eca4250c09c0f79259c0fa7fde06dbe013"
+      "computedHash": "6f7917d04b457c48845b6662a2bde732f3e82a4ca3656c2fe6f543825224cbcb"
     },
     "commitlint": {
       "source": "Fandhe-AI/agent-reference-skills",
@@ -47,7 +47,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/decide-before-ask/SKILL.md",
-      "computedHash": "468186c3240e081ecd668a254a61603da6b98967343c880d9bdc4e3ccd498121"
+      "computedHash": "7b920e63169eac318247ba831df6944a19ec609455b063d21c77ffbab789da9a"
     },
     "deploy-to-vercel": {
       "source": "vercel-labs/agent-skills",
